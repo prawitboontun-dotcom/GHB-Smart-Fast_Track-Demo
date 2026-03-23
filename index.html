@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ธอส. | สมัครสินเชื่อบ้าน Refinance ออนไลน์</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --o900:#7c2d00;--o800:#9a3900;--o700:#c24b00;--o600:#e05c00;--o500:#f97316;--o400:#fb923c;--o300:#fdba74;--o100:#ffedd5;--o50:#fff7ed;
+  --gold:#c9a227;--gold-light:#f0d060;
+  --white:#fff;--gray-50:#f8fafb;--gray-100:#f1f4f5;--gray-200:#e4eaec;--gray-300:#cbd5d8;--gray-400:#a0b0b8;--gray-500:#7a9099;--gray-700:#3d5560;--gray-900:#1a2e35;
+  --success:#16a34a;--warning:#d97706;--error:#dc2626;
+  --r:16px;--rs:10px;
+  --sh:0 4px 20px rgba(194,75,0,.10);--shl:0 8px 40px rgba(194,75,0,.16);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Sarabun',sans-serif;background:var(--gray-50);color:var(--gray-900);min-height:100vh;font-size:16px;line-height:1.6}
+.page{display:none}.page.active{display:block}
+
+/* NAV */
+.nav{background:var(--white);border-bottom:1px solid var(--gray-200);padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(194,75,0,.07)}
+.nav-logo{display:flex;align-items:center;gap:10px}
+.nav-logo-icon{width:40px;height:40px;background:linear-gradient(135deg,var(--o700),var(--o500));border-radius:10px;display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:13px;letter-spacing:-0.5px}
+.nav-logo-main{font-weight:700;font-size:15px;color:var(--o800);font-family:'Prompt',sans-serif}
+.nav-logo-sub{font-size:11px;color:var(--gray-500)}
+.nav-badge{font-size:10px;background:var(--o100);color:var(--o800);padding:2px 8px;border-radius:20px;border:1px solid var(--o300)}
+.nav-btn{padding:8px 16px;border-radius:8px;font-size:14px;font-family:'Sarabun',sans-serif;cursor:pointer;background:transparent;color:var(--o700);border:1px solid var(--o300);transition:all .2s}
+.nav-btn:hover{background:var(--o50)}
+
+/* LANDING */
+.landing{min-height:calc(100vh - 64px);display:grid;grid-template-columns:1fr 1fr}
+.landing-left{background:linear-gradient(160deg,var(--o900) 0%,var(--o700) 60%,var(--o500) 100%);padding:60px 56px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;color:white}
+.landing-left::before{content:'';position:absolute;top:-80px;right:-80px;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,.07)}
+.landing-left::after{content:'';position:absolute;bottom:-60px;left:-60px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.05)}
+.landing-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:white;padding:6px 14px;border-radius:30px;font-size:13px;font-weight:500;margin-bottom:24px;width:fit-content}
+.landing-h1{font-family:'Prompt',sans-serif;font-size:38px;font-weight:700;line-height:1.25;margin-bottom:16px}
+.landing-h1 span{color:var(--gold-light)}
+.landing-sub{font-size:16px;color:rgba(255,255,255,.85);margin-bottom:36px;line-height:1.7;max-width:380px}
+.landing-ctas{display:flex;flex-direction:column;gap:12px;max-width:320px}
+.btn-primary{background:var(--white);color:var(--o800);border:none;padding:15px 24px;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;font-family:'Sarabun',sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .2s;box-shadow:0 4px 16px rgba(0,0,0,.15)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.btn-outline-white{background:transparent;color:var(--white);border:1.5px solid rgba(255,255,255,.5);padding:14px 24px;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;font-family:'Sarabun',sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .2s}
+.btn-outline-white:hover{background:rgba(255,255,255,.1);border-color:white}
+.landing-badges{display:flex;gap:12px;margin-top:40px;flex-wrap:wrap}
+.landing-badge{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:8px 14px;border-radius:10px;font-size:13px}
+.landing-right{background:var(--gray-50);padding:60px 40px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.landing-illustration{width:100%;max-width:360px;background:linear-gradient(160deg,var(--o100),var(--white));border-radius:24px;display:flex;align-items:center;justify-content:center;box-shadow:var(--shl);padding:32px;margin-bottom:28px}
+.feature-cards{width:100%;max-width:360px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.feature-card{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--rs);padding:16px;display:flex;flex-direction:column;gap:6px}
+.feature-card .fic{font-size:22px}.feature-card .flabel{font-size:13px;font-weight:700;color:var(--gray-900)}.feature-card .fdesc{font-size:12px;color:var(--gray-500)}
+
+/* PAGES */
+.page-wrapper{max-width:680px;margin:0 auto;padding:40px 20px}
+.section-header{text-align:center;margin-bottom:36px}
+.step-badge{display:inline-flex;align-items:center;gap:6px;background:var(--o100);color:var(--o700);padding:6px 16px;border-radius:30px;font-size:13px;font-weight:600;margin-bottom:16px}
+.section-header h2{font-family:'Prompt',sans-serif;font-size:26px;font-weight:700;color:var(--gray-900);margin-bottom:8px}
+.section-header p{font-size:15px;color:var(--gray-500)}
+.card{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--r);padding:28px;box-shadow:var(--sh);margin-bottom:20px}
+.thaid-logo-area{display:flex;align-items:center;gap:16px;padding:20px;background:linear-gradient(135deg,#1a3c6e,#2a5298);border-radius:12px;margin-bottom:20px;color:white}
+.thaid-logo-box{width:56px;height:56px;background:var(--white);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:28px}
+.thaid-steps{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
+.thaid-step{display:flex;align-items:flex-start;gap:12px}
+.thaid-step .num{width:28px;height:28px;background:var(--o600);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;margin-top:2px}
+.req-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.req-card{border:1px solid var(--gray-200);border-radius:var(--rs);padding:16px;display:flex;align-items:center;gap:12px;background:var(--white)}
+.btn-orange{background:linear-gradient(135deg,var(--o700),var(--o500));color:white;border:none;padding:16px 28px;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;font-family:'Sarabun',sans-serif;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .2s;box-shadow:0 4px 16px rgba(194,75,0,.3)}
+.btn-orange:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(194,75,0,.4)}
+.btn-secondary{background:var(--white);color:var(--o700);border:1.5px solid var(--o300);padding:14px 24px;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;font-family:'Sarabun',sans-serif;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .2s;margin-top:10px}
+.btn-secondary:hover{background:var(--o50)}
+.demo-note{font-size:12px;color:var(--gray-500);text-align:center;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px;background:var(--gray-100);border-radius:8px}
+.info-box{background:var(--o50);border:1px solid var(--o300);border-radius:var(--rs);padding:14px 16px;display:flex;gap:10px;margin-bottom:20px}
+.info-box .text{font-size:13px;color:var(--o800)}
+
+/* STEPPER */
+.stepper-wrap{background:var(--white);border-bottom:1px solid var(--gray-200);padding:20px;position:sticky;top:64px;z-index:90}
+.stepper{max-width:860px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.step-dot-area{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:60px}
+.step-dot{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;border:2px solid var(--gray-300);color:var(--gray-500);background:var(--white);transition:all .3s}
+.step-dot.done{background:var(--o600);border-color:var(--o600);color:white}
+.step-dot.active{background:var(--o700);border-color:var(--o700);color:white;box-shadow:0 0 0 4px var(--o100)}
+.step-label{font-size:11px;font-weight:600;color:var(--gray-500);text-align:center;white-space:nowrap}
+.step-label.active{color:var(--o700)}.step-label.done{color:var(--o600)}
+.step-line{flex:1;height:2px;background:var(--gray-200);margin:0 6px;margin-bottom:22px;transition:background .3s}
+.step-line.done{background:var(--o400)}
+.step-item{display:flex;align-items:center;flex:1}.step-item:last-child{flex:0}
+
+/* FORM */
+.form-wrap{max-width:860px;margin:0 auto;padding:32px 20px}
+.form-card{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--r);padding:32px;box-shadow:var(--sh)}
+.form-section-title{font-family:'Prompt',sans-serif;font-size:18px;font-weight:700;color:var(--o800);margin-bottom:20px;padding-bottom:12px;border-bottom:2px solid var(--o100);display:flex;align-items:center;gap:8px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.form-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+.form-full{grid-column:1/-1}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-label{font-size:13px;font-weight:600;color:var(--gray-700)}
+.form-label .req{color:var(--error);margin-left:3px}
+.form-input,.form-select{width:100%;padding:11px 14px;border:1.5px solid var(--gray-200);border-radius:var(--rs);font-size:15px;font-family:'Sarabun',sans-serif;color:var(--gray-900);background:var(--white);transition:border-color .2s;outline:none}
+.form-input:focus,.form-select:focus{border-color:var(--o500);box-shadow:0 0 0 3px var(--o100)}
+.form-input.prefill{background:var(--gray-50);color:var(--gray-700)}
+.form-hint{font-size:12px;color:var(--gray-500)}
+.form-nav{display:flex;align-items:center;justify-content:space-between;margin-top:32px;padding-top:24px;border-top:1px solid var(--gray-200)}
+.btn-back{background:transparent;color:var(--gray-500);border:1.5px solid var(--gray-300);padding:12px 24px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;font-family:'Sarabun',sans-serif;display:flex;align-items:center;gap:6px;transition:all .2s}
+.btn-back:hover{background:var(--gray-100)}
+.btn-next{background:linear-gradient(135deg,var(--o700),var(--o500));color:white;border:none;padding:12px 28px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Sarabun',sans-serif;display:flex;align-items:center;gap:6px;transition:all .2s;box-shadow:0 4px 14px rgba(194,75,0,.3)}
+.btn-next:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(194,75,0,.4)}
+.section-divider{height:1px;background:var(--gray-100);margin:28px 0}
+.highlight-section{background:linear-gradient(135deg,var(--o50),#fff8f0);border:1.5px solid var(--o300);border-radius:var(--rs);padding:20px;margin-bottom:24px}
+.highlight-section-title{font-family:'Prompt',sans-serif;font-size:15px;font-weight:700;color:var(--o800);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+
+/* UPLOAD */
+.summary-bar{background:var(--o800);color:white;padding:12px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.summary-bar .info{font-size:14px;display:flex;align-items:center;gap:8px}
+.btn-edit-sm{background:rgba(255,255,255,.2);color:white;border:1px solid rgba(255,255,255,.4);padding:5px 12px;border-radius:6px;font-size:12px;cursor:pointer;font-family:'Sarabun',sans-serif;transition:all .2s}
+.btn-edit-sm:hover{background:rgba(255,255,255,.3)}
+.doc-section-title{font-family:'Prompt',sans-serif;font-size:16px;font-weight:700;color:var(--gray-900);margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--gray-200);display:flex;align-items:center;gap:8px}
+.doc-item{border:1px solid var(--gray-200);border-radius:var(--rs);padding:16px;margin-bottom:12px;background:var(--white);transition:border-color .2s}
+.doc-item:hover{border-color:var(--o300)}.doc-item.uploaded{border-color:var(--success);background:#f0fdf4}
+.doc-item-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
+.doc-item-name{font-size:14px;font-weight:700;color:var(--gray-900);margin-bottom:3px}
+.doc-item-desc{font-size:12px;color:var(--gray-500)}
+.badge{padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.badge-req{background:#fee2e2;color:#b91c1c}.badge-opt{background:var(--gray-100);color:var(--gray-500)}.badge-done{background:#dcfce7;color:#15803d}
+.doc-item-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn-preview{background:transparent;color:var(--o600);border:1px solid var(--o300);padding:6px 12px;border-radius:6px;font-size:12px;cursor:pointer;font-family:'Sarabun',sans-serif;display:flex;align-items:center;gap:4px;transition:all .2s}
+.btn-preview:hover{background:var(--o50)}
+.upload-zone{border:1.5px dashed var(--gray-300);border-radius:8px;padding:14px 16px;text-align:center;cursor:pointer;transition:all .2s;background:var(--gray-50)}
+.upload-zone:hover{border-color:var(--o400);background:var(--o50)}.upload-zone.has-file{border-color:var(--success);background:#f0fdf4;border-style:solid}
+.zone-text{font-size:12px;color:var(--gray-500)}.zone-text strong{color:var(--o600)}
+.btn-mock-upload{background:var(--o600);color:white;border:none;padding:5px 12px;border-radius:6px;font-size:12px;cursor:pointer;font-family:'Sarabun',sans-serif;margin-top:6px}
+
+/* CONFIRM */
+.confirm-section{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--r);overflow:hidden;margin-bottom:16px}
+.confirm-section-head{background:var(--gray-50);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--gray-200)}
+.confirm-section-head .ctitle{font-weight:700;font-size:15px;color:var(--gray-900);display:flex;align-items:center;gap:8px}
+.btn-edit-inline{background:transparent;color:var(--o600);border:1px solid var(--o300);padding:5px 12px;border-radius:6px;font-size:12px;cursor:pointer;font-family:'Sarabun',sans-serif}
+.confirm-body{padding:20px}
+.confirm-row{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid var(--gray-100);font-size:14px}
+.confirm-row:last-child{border-bottom:none}
+.confirm-row .clabel{color:var(--gray-500);min-width:180px;flex-shrink:0}
+.confirm-row .cvalue{color:var(--gray-900);font-weight:600}
+.consent-box{background:var(--o50);border:1.5px solid var(--o300);border-radius:var(--rs);padding:20px;margin-bottom:20px;display:flex;gap:12px}
+.consent-box label{font-size:14px;color:var(--gray-700);cursor:pointer}
+.consent-box input{width:18px;height:18px;accent-color:var(--o600);flex-shrink:0;margin-top:2px}
+
+/* SUCCESS */
+.success-wrap{min-height:calc(100vh - 64px);display:flex;align-items:center;justify-content:center;padding:40px 20px}
+.success-card{background:var(--white);border-radius:24px;padding:48px;max-width:560px;width:100%;text-align:center;box-shadow:var(--shl);border:1px solid var(--gray-200)}
+.success-icon{width:80px;height:80px;background:linear-gradient(135deg,var(--o700),var(--o500));border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;font-size:36px;box-shadow:0 8px 24px rgba(194,75,0,.3)}
+.success-title{font-family:'Prompt',sans-serif;font-size:26px;font-weight:700;color:var(--gray-900);margin-bottom:8px}
+.success-sub{font-size:15px;color:var(--gray-500);margin-bottom:28px}
+.ref-card{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:12px;padding:20px;margin-bottom:28px;text-align:left}
+.ref-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--gray-200);font-size:14px}
+.ref-row:last-child{border-bottom:none}
+.ref-row .rlabel{color:var(--gray-500)}.ref-row .rvalue{font-weight:700;color:var(--gray-900)}
+.ref-row .rvalue.highlight{color:var(--o700);font-size:18px;font-family:'Prompt',sans-serif}
+.success-btns{display:flex;flex-direction:column;gap:10px}
+
+/* TRACK */
+.track-wrap{max-width:1100px;margin:0 auto;padding:32px 20px;display:grid;grid-template-columns:1fr 380px;gap:24px}
+.track-header{background:linear-gradient(135deg,var(--o900),var(--o700));color:white;padding:28px 32px;border-radius:16px;margin-bottom:20px}
+.track-header .tref{font-size:13px;opacity:.8;margin-bottom:4px}
+.track-header .trefnum{font-family:'Prompt',sans-serif;font-size:22px;font-weight:700;margin-bottom:16px}
+.track-meta{display:flex;flex-wrap:wrap;gap:20px}
+.track-meta-item .tlabel{font-size:11px;opacity:.7}.track-meta-item .tvalue{font-size:14px;font-weight:600}
+.status-badge-big{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.4);padding:6px 16px;border-radius:30px;font-size:14px;font-weight:700}
+.officer-card{background:linear-gradient(135deg,var(--o50),var(--white));border:1.5px solid var(--o300);border-radius:12px;padding:16px;margin-bottom:24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.officer-avatar{width:52px;height:52px;background:linear-gradient(135deg,var(--o700),var(--o500));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.timeline-wrap{position:relative;padding-left:20px}
+.timeline-item{position:relative;padding-left:40px;padding-bottom:28px}
+.timeline-item:last-child{padding-bottom:0}
+.timeline-dot{position:absolute;left:-6px;top:0;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;z-index:1}
+.timeline-dot.done{background:var(--o600);color:white}
+.timeline-dot.active{background:var(--warning);color:white;box-shadow:0 0 0 4px rgba(217,119,6,.2)}
+.timeline-dot.pending{background:var(--gray-200);color:var(--gray-500)}
+.timeline-line{position:absolute;left:5px;top:24px;width:2px;height:calc(100% - 24px);background:var(--gray-200)}
+.timeline-item.done .timeline-line{background:var(--o400)}
+.tl-title{font-size:15px;font-weight:700;color:var(--gray-900);margin-bottom:2px}
+.tl-title.active{color:var(--warning)}
+.tl-date{font-size:12px;color:var(--gray-500)}
+.tl-note{font-size:13px;color:var(--gray-600);margin-top:6px;background:var(--gray-50);padding:8px 12px;border-radius:8px;border-left:3px solid var(--warning)}
+
+/* PRODUCT STEP */
+.product-locked{background:var(--gray-100);border:2px dashed var(--gray-300);border-radius:12px;padding:20px;text-align:center;color:var(--gray-500)}
+.product-select-area{display:flex;flex-direction:column;gap:14px;margin-bottom:20px}
+.product-card-sel{border:2px solid var(--gray-200);border-radius:12px;padding:18px;background:var(--white);cursor:pointer;transition:all .2s;display:flex;align-items:flex-start;gap:14px;position:relative}
+.product-card-sel:hover{border-color:var(--o400);background:var(--o50)}
+.product-card-sel.selected{border-color:var(--o600);background:var(--o50);box-shadow:0 0 0 3px rgba(224,92,0,.15)}
+.product-card-sel .pcheck{width:22px;height:22px;border-radius:50%;border:2px solid var(--gray-300);flex-shrink:0;display:flex;align-items:center;justify-content:center;margin-top:2px;transition:all .2s}
+.product-card-sel.selected .pcheck{background:var(--o600);border-color:var(--o600);color:white;font-size:12px}
+.product-card-sel .picon{font-size:28px;flex-shrink:0}
+.product-card-sel .pinfo{flex:1}
+.product-card-sel .pname{font-family:'Prompt',sans-serif;font-size:15px;font-weight:700;color:var(--gray-900);margin-bottom:3px}
+.product-card-sel .prate{font-size:13px;color:var(--o700);font-weight:700;margin-bottom:3px}
+.product-card-sel .pdesc{font-size:12px;color:var(--gray-500)}
+.btn-detail{background:transparent;color:var(--o600);border:1px solid var(--o300);padding:6px 12px;border-radius:6px;font-size:12px;cursor:pointer;font-family:'Sarabun',sans-serif;flex-shrink:0;transition:all .2s}
+.btn-detail:hover{background:var(--o50)}
+.product-confirm-btn{background:linear-gradient(135deg,var(--o700),var(--o500));color:white;border:none;padding:14px 28px;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Sarabun',sans-serif;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .2s;box-shadow:0 4px 14px rgba(194,75,0,.3);margin-top:8px}
+.product-confirm-btn:disabled{background:var(--gray-300);box-shadow:none;cursor:not-allowed}
+.product-confirm-btn:not(:disabled):hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(194,75,0,.4)}
+.product-confirmed{background:#f0fdf4;border:1.5px solid var(--success);border-radius:12px;padding:16px 20px;display:flex;align-items:center;gap:12px;margin-bottom:16px}
+
+/* EXTRA DOCS */
+.extra-docs-card{background:#fff7ed;border:1.5px solid #fed7aa;border-radius:var(--r);padding:20px;margin-top:20px}
+.extra-docs-title{font-family:'Prompt',sans-serif;font-size:15px;font-weight:700;color:#9a3412;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+
+/* GAME */
+.game-card{background:linear-gradient(160deg,#0f3443,#1a5276);border-radius:20px;overflow:hidden;color:white;box-shadow:var(--shl);position:sticky;top:84px}
+.game-header{padding:20px 20px 16px;border-bottom:1px solid rgba(255,255,255,.1)}
+.game-title-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.game-title{font-family:'Prompt',sans-serif;font-size:18px;font-weight:700;display:flex;align-items:center;gap:8px}
+.game-level{background:var(--gold);color:#3d2000;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.game-sub{font-size:12px;opacity:.7}
+.game-house{position:relative;padding:20px;text-align:center;background:rgba(0,0,0,.2)}
+.house-art{font-size:80px;line-height:1;filter:drop-shadow(0 4px 12px rgba(0,0,0,.3));margin-bottom:12px}
+.prog-label{display:flex;justify-content:space-between;font-size:12px;opacity:.8;margin-bottom:6px}
+.prog-bg{background:rgba(255,255,255,.15);height:10px;border-radius:10px;overflow:hidden}
+.prog-fill{height:100%;border-radius:10px;background:linear-gradient(90deg,var(--gold),var(--gold-light));transition:width .5s ease}
+.game-body{padding:16px 20px}
+.gsect{font-size:12px;opacity:.7;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px}
+.mission-list{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+.mission-item{display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(255,255,255,.07);border-radius:10px;font-size:13px}
+.mission-item.mdone{opacity:.6}
+.mcheck{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0}
+.mcheck.done{background:#22c55e}.mcheck.pending{background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3)}
+.mpts{margin-left:auto;font-size:11px;opacity:.6}
+.badge-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.achievement{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:8px 10px;text-align:center;flex:1;min-width:72px}
+.achievement .emoji{font-size:22px;display:block;margin-bottom:3px}
+.achievement .aname{font-size:10px;opacity:.7}
+.achievement.locked{opacity:.35}
+.game-assistant{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:12px;display:flex;align-items:flex-start;gap:10px}
+.asst-text{font-size:12px;opacity:.85;line-height:1.5}
+.pts-display{display:flex;align-items:center;gap:8px;background:rgba(201,162,39,.2);border:1px solid rgba(201,162,39,.4);border-radius:10px;padding:8px 12px;margin-bottom:16px}
+.pts-num{font-family:'Prompt',sans-serif;font-size:24px;font-weight:700;color:var(--gold-light)}
+.pts-lbl{font-size:12px;opacity:.7}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:999;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.open{display:flex}
+.modal{background:var(--white);border-radius:16px;padding:28px;max-width:520px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3);max-height:90vh;overflow-y:auto}
+.modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.modal-title{font-family:'Prompt',sans-serif;font-size:18px;font-weight:700}
+.modal-close{background:none;border:none;font-size:24px;cursor:pointer;color:var(--gray-500);line-height:1}
+.doc-preview-area{background:var(--gray-100);border-radius:12px;height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--gray-500);margin-bottom:16px}
+
+/* PRODUCT MODAL */
+.product-modal-badge{display:inline-flex;align-items:center;gap:6px;background:var(--o100);color:var(--o700);padding:4px 12px;border-radius:20px;font-size:12px;font-weight:700;margin-bottom:12px}
+.product-rate-big{font-family:'Prompt',sans-serif;font-size:32px;font-weight:700;color:var(--o700);margin-bottom:4px}
+.product-feature-list{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+.product-feature-list li{display:flex;align-items:flex-start;gap:8px;font-size:14px}
+.product-feature-list li::before{content:'✓';color:var(--success);font-weight:700;flex-shrink:0}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .landing{grid-template-columns:1fr}.landing-right{display:none}.landing-left{padding:40px 24px}.landing-h1{font-size:28px}
+  .track-wrap{grid-template-columns:1fr}.game-card{position:static}
+  .form-grid{grid-template-columns:1fr}.form-grid-3{grid-template-columns:1fr}
+  .stepper{overflow-x:auto;padding-bottom:4px}.step-label{font-size:10px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">
+    <div class="nav-logo-icon">ธอส</div>
+    <div>
+      <div class="nav-logo-main">ธนาคารอาคารสงเคราะห์</div>
+      <div class="nav-logo-sub">Government Housing Bank</div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px">
+    <span class="nav-badge">🔒 ระบบปลอดภัย</span>
+    <button class="nav-btn" onclick="showPage('track')">ติดตามสถานะ</button>
+  </div>
+</nav>
+
+<!-- ===== MODALS ===== -->
+
+<!-- Doc Preview Modal -->
+<div class="modal-overlay" id="docModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modalDocName">ตัวอย่างเอกสาร</div>
+      <button class="modal-close" onclick="closeModal('docModal')">✕</button>
+    </div>
+    <div class="doc-preview-area">
+      <div style="font-size:48px">📄</div>
+      <div style="font-size:14px;font-weight:600">ตัวอย่างรูปแบบเอกสาร</div>
+      <div style="font-size:12px">สำหรับการสาธิตเท่านั้น</div>
+    </div>
+    <div style="font-size:13px;color:var(--gray-500);margin-bottom:16px" id="modalDocDesc"></div>
+    <button class="btn-orange" style="margin-bottom:0" onclick="closeModal('docModal')">ปิด</button>
+  </div>
+</div>
+
+<!-- Product Detail Modal -->
+<div class="modal-overlay" id="productModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="pmTitle"></div>
+      <button class="modal-close" onclick="closeModal('productModal')">✕</button>
+    </div>
+    <div id="pmBody"></div>
+    <button class="btn-orange" onclick="selectProductFromModal()">✅ เลือกผลิตภัณฑ์นี้</button>
+  </div>
+</div>
+
+<!-- ===== PAGE: LANDING ===== -->
+<div id="page-landing" class="page active">
+  <div class="landing">
+    <div class="landing-left">
+      <div class="landing-tag">🏦 ธนาคารอาคารสงเคราะห์ (ธอส.)</div>
+      <h1 class="landing-h1">สมัครสินเชื่อบ้าน<br><span>Refinance ออนไลน์</span><br>ง่าย ไว ปลอดภัย</h1>
+      <p class="landing-sub">รีไฟแนนซ์บ้านของคุณกับธอส. ลดดอกเบี้ย ลดภาระค่างวด สมัครได้ตลอด 24 ชั่วโมง ผ่านระบบออนไลน์ที่ปลอดภัย</p>
+      <div class="landing-ctas">
+        <button class="btn-primary" onclick="showPage('thaid')"><span>🪪</span> เริ่มสมัครผ่าน ThaID</button>
+        <button class="btn-outline-white" onclick="showPage('track')"><span>📋</span> ติดตามสถานะคำขอ</button>
+      </div>
+      <div class="landing-badges">
+        <div class="landing-badge">🔒 ระบบปลอดภัย SSL</div>
+        <div class="landing-badge">⚡ สมัครออนไลน์ 24/7</div>
+        <div class="landing-badge">🏠 Refinance ง่ายขึ้น</div>
+        <div class="landing-badge">📱 ตรวจสอบสถานะได้</div>
+      </div>
+    </div>
+    <div class="landing-right">
+      <div class="landing-illustration">
+        <svg viewBox="0 0 300 260" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:300px">
+          <rect x="40" y="130" width="220" height="110" rx="8" fill="#ffedd5"/>
+          <polygon points="30,135 150,50 270,135" fill="#c24b00"/>
+          <rect x="105" y="165" width="45" height="50" rx="4" fill="#9a3900"/>
+          <rect x="65" y="150" width="40" height="35" rx="4" fill="#fde8d0"/>
+          <rect x="195" y="150" width="40" height="35" rx="4" fill="#fde8d0"/>
+          <circle cx="240" cy="60" r="28" fill="#fff9c4" opacity="0.8"/>
+          <circle cx="240" cy="60" r="20" fill="#fdd835"/>
+          <rect x="10" y="235" width="280" height="12" rx="6" fill="#f97316" opacity="0.3"/>
+        </svg>
+      </div>
+      <div class="feature-cards">
+        <div class="feature-card"><div class="fic">💰</div><div class="flabel">ดอกเบี้ยต่ำ</div><div class="fdesc">อัตราพิเศษสำหรับ Refinance</div></div>
+        <div class="feature-card"><div class="fic">⚡</div><div class="flabel">รวดเร็ว</div><div class="fdesc">พิจารณาภายใน 7 วันทำการ</div></div>
+        <div class="feature-card"><div class="fic">📱</div><div class="flabel">ครบจบออนไลน์</div><div class="fdesc">ยื่นเอกสารผ่านแอปได้เลย</div></div>
+        <div class="feature-card"><div class="fic">🛡️</div><div class="flabel">ปลอดภัย</div><div class="fdesc">ยืนยันตัวตนผ่าน ThaID</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: THAID ===== -->
+<div id="page-thaid" class="page">
+  <div class="page-wrapper">
+    <div class="section-header">
+      <div class="step-badge">🪪 ยืนยันตัวตน</div>
+      <h2>ยืนยันตัวตนเพื่อเริ่มสมัคร</h2>
+      <p>เพื่อความปลอดภัยสูงสุด ระบบต้องการยืนยันตัวตนของท่านผ่าน ThaID ก่อนเริ่มกระบวนการสมัครสินเชื่อ</p>
+    </div>
+    <div class="card" style="border:2px solid var(--o300);background:linear-gradient(135deg,var(--o50),var(--white))">
+      <div class="thaid-logo-area">
+        <div class="thaid-logo-box">🪪</div>
+        <div><div style="font-family:'Prompt',sans-serif;font-size:20px;font-weight:700">ThaID</div><div style="font-size:12px;opacity:.8">ระบบยืนยันตัวตนดิจิทัล กรมการปกครอง</div></div>
+      </div>
+      <p style="font-size:14px;color:var(--gray-600);margin-bottom:16px">ท่านจะถูกนำไปยืนยันตัวตนผ่านแอปพลิเคชัน ThaID ซึ่งเป็นระบบยืนยันตัวตนดิจิทัลอย่างเป็นทางการของรัฐบาลไทย</p>
+      <ol class="thaid-steps">
+        <li class="thaid-step"><div class="num">1</div><div><div style="font-weight:600;font-size:14px">เปิดแอป ThaID บนสมาร์ตโฟนของท่าน</div><div style="font-size:13px;color:var(--gray-500)">รองรับ iOS และ Android</div></div></li>
+        <li class="thaid-step"><div class="num">2</div><div><div style="font-weight:600;font-size:14px">สแกน QR Code หรือกดปุ่มเข้าสู่ระบบ</div><div style="font-size:13px;color:var(--gray-500)">ระบบจะส่งการแจ้งเตือนไปยังแอป ThaID</div></div></li>
+        <li class="thaid-step"><div class="num">3</div><div><div style="font-weight:600;font-size:14px">ยืนยันตัวตนด้วย Face ID หรือ PIN</div><div style="font-size:13px;color:var(--gray-500)">ข้อมูลจะถูกเข้ารหัสและปลอดภัย 100%</div></div></li>
+      </ol>
+      <div class="req-cards">
+        <div class="req-card"><div style="font-size:28px">🪪</div><div><div style="font-size:14px;font-weight:600">บัตรประชาชน</div><div style="font-size:12px;color:var(--gray-500)">หรือบัตรประชาชนดิจิทัล</div></div></div>
+        <div class="req-card"><div style="font-size:28px">📱</div><div><div style="font-size:14px;font-weight:600">สมาร์ตโฟน</div><div style="font-size:12px;color:var(--gray-500)">ที่ติดตั้งแอป ThaID</div></div></div>
+      </div>
+      <button class="btn-orange" onclick="showPage('form');setFormStep(1)">🪪 เข้าสู่ระบบผ่าน ThaID</button>
+      <button class="btn-secondary" onclick="showPage('track')">📋 ติดตามสถานะคำขอที่มีอยู่</button>
+      <div class="demo-note">ℹ️ หน้าตัวอย่างสำหรับการสาธิต — ไม่มีการเชื่อมต่อ ThaID จริง</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: FORM ===== -->
+<div id="page-form" class="page">
+  <!-- STEPPER -->
+  <div class="stepper-wrap">
+    <div class="stepper" id="stepper">
+      <div class="step-item">
+        <div class="step-dot-area"><div class="step-dot active" id="sdot-1">1</div><div class="step-label active" id="slabel-1">ข้อมูลส่วนตัว</div></div>
+      </div>
+      <div class="step-line" id="sline-1"></div>
+      <div class="step-item">
+        <div class="step-dot-area"><div class="step-dot" id="sdot-2">2</div><div class="step-label" id="slabel-2">ข้อมูลสินเชื่อ</div></div>
+      </div>
+      <div class="step-line" id="sline-2"></div>
+      <div class="step-item">
+        <div class="step-dot-area"><div class="step-dot" id="sdot-3">3</div><div class="step-label" id="slabel-3">อัปโหลดเอกสาร</div></div>
+      </div>
+      <div class="step-line" id="sline-3"></div>
+      <div class="step-item">
+        <div class="step-dot-area"><div class="step-dot" id="sdot-4">4</div><div class="step-label" id="slabel-4">ยืนยันข้อมูล</div></div>
+      </div>
+      <div class="step-line" id="sline-4"></div>
+      <div class="step-item">
+        <div class="step-dot-area"><div class="step-dot" id="sdot-5">5</div><div class="step-label" id="slabel-5">ส่งคำขอ</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="form-wrap" id="fstep-1">
+    <div class="info-box"><div style="font-size:18px">✅</div><div class="text">ยืนยันตัวตนผ่าน ThaID สำเร็จแล้ว — ข้อมูลบางส่วนถูกดึงมาจากระบบให้อัตโนมัติ</div></div>
+    <div class="form-card">
+      <div class="form-section-title">👤 ข้อมูลส่วนตัว</div>
+      <div class="form-grid">
+        <div class="form-group"><label class="form-label">ชื่อ<span class="req">*</span></label><input type="text" class="form-input prefill" value="สมศักดิ์"></div>
+        <div class="form-group"><label class="form-label">นามสกุล<span class="req">*</span></label><input type="text" class="form-input prefill" value="ใจดี"></div>
+        <div class="form-group"><label class="form-label">เลขบัตรประชาชน<span class="req">*</span></label><input type="text" class="form-input prefill" value="1 1234 56789 01 2"></div>
+        <div class="form-group"><label class="form-label">เบอร์โทรศัพท์<span class="req">*</span></label><input type="text" class="form-input" value="0891234567"></div>
+        <div class="form-group form-full"><label class="form-label">อีเมล<span class="req">*</span></label><input type="email" class="form-input" value="somsak.jaidee@email.com"></div>
+      </div>
+      <div class="section-divider"></div>
+      <div class="form-section-title">📍 ที่อยู่ปัจจุบัน</div>
+      <div class="form-grid">
+        <div class="form-group form-full"><label class="form-label">ที่อยู่<span class="req">*</span></label><input type="text" class="form-input" value="123/45 หมู่บ้านพฤกษา ซ.เพชรเกษม 69"></div>
+        <div class="form-group"><label class="form-label">จังหวัด<span class="req">*</span></label><select class="form-select"><option>กรุงเทพมหานคร</option><option>นนทบุรี</option></select></div>
+        <div class="form-group"><label class="form-label">เขต/อำเภอ<span class="req">*</span></label><input type="text" class="form-input" value="ภาษีเจริญ"></div>
+        <div class="form-group"><label class="form-label">แขวง/ตำบล<span class="req">*</span></label><input type="text" class="form-input" value="คลองขวาง"></div>
+        <div class="form-group"><label class="form-label">รหัสไปรษณีย์<span class="req">*</span></label><input type="text" class="form-input" value="10160"></div>
+      </div>
+      <div class="section-divider"></div>
+      <div class="form-section-title">💼 ข้อมูลอาชีพ</div>
+      <div class="form-grid">
+        <div class="form-group"><label class="form-label">อาชีพ<span class="req">*</span></label>
+          <select class="form-select" id="occupation-select">
+            <option value="employee">พนักงานบริษัท</option>
+            <option value="government">ข้าราชการ</option>
+            <option value="state-enterprise">พนักงานรัฐวิสาหกิจ</option>
+            <option value="business">ธุรกิจส่วนตัว</option>
+            <option value="freelance">อาชีพอิสระ</option>
+            <option value="other">อื่นๆ</option>
+          </select>
+        </div>
+        <div class="form-group"><label class="form-label">รายได้ต่อเดือน (บาท)<span class="req">*</span></label><input type="text" class="form-input" value="65,000"></div>
+        <div class="form-group form-full"><label class="form-label">ชื่อสถานที่ทำงาน<span class="req">*</span></label><input type="text" class="form-input" value="บริษัท เทคโนโลยีไทย จำกัด"></div>
+      </div>
+      <div class="form-nav">
+        <button class="btn-back" onclick="showPage('thaid')">← ย้อนกลับ</button>
+        <button class="btn-next" onclick="setFormStep(2)">ถัดไป →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="form-wrap" id="fstep-2" style="display:none">
+    <div class="form-card">
+      <div class="form-section-title">🏦 ข้อมูลสินเชื่อ Refinance</div>
+      <div class="form-grid">
+        <div class="form-group"><label class="form-label">วัตถุประสงค์สินเชื่อ</label><input type="text" class="form-input prefill" value="Refinance (รีไฟแนนซ์)" readonly></div>
+        <div class="form-group"><label class="form-label">วัตถุประสงค์เพิ่มเติม</label><select class="form-select"><option>ลดค่างวดรายเดือน</option><option>ลดอัตราดอกเบี้ย</option><option>ขอวงเงินเพิ่มเติม</option></select></div>
+      </div>
+      <div class="section-divider"></div>
+      <div class="highlight-section">
+        <div class="highlight-section-title">🏛️ ข้อมูลสินเชื่อธนาคารเดิม</div>
+        <div class="form-grid">
+          <div class="form-group"><label class="form-label">ธนาคาร/สถาบันการเงินเดิม<span class="req">*</span></label>
+            <select class="form-select" id="old-bank-select">
+              <option>ธนาคารกรุงไทย (KTB)</option><option>ธนาคารกรุงเทพ (BBL)</option><option>ธนาคารกสิกรไทย (KBANK)</option>
+              <option>ธนาคารไทยพาณิชย์ (SCB)</option><option>ธนาคารกรุงศรีอยุธยา (BAY)</option><option>ธนาคารออมสิน (GSB)</option>
+            </select>
+          </div>
+          <div class="form-group"><label class="form-label">ประเภทสินเชื่อเดิม<span class="req">*</span></label><select class="form-select"><option>สินเชื่อบ้าน / ที่อยู่อาศัย</option><option>สินเชื่อบ้าน + ที่ดิน</option><option>คอนโดมิเนียม</option></select></div>
+          <div class="form-group"><label class="form-label">วงเงินกู้คงเหลือ (บาท)<span class="req">*</span></label><input type="text" class="form-input" value="2,450,000"></div>
+          <div class="form-group"><label class="form-label">ค่างวดปัจจุบัน/เดือน (บาท)<span class="req">*</span></label><input type="text" class="form-input" value="18,500"></div>
+          <div class="form-group"><label class="form-label">อัตราดอกเบี้ยปัจจุบัน (% ต่อปี)<span class="req">*</span></label><input type="text" class="form-input" value="6.50"></div>
+          <div class="form-group"><label class="form-label">วันที่เริ่มกู้เดิม<span class="req">*</span></label><input type="date" class="form-input" value="2018-05-15"></div>
+          <div class="form-group"><label class="form-label">ระยะเวลากู้คงเหลือ (ปี)<span class="req">*</span></label><input type="text" class="form-input" value="22"></div>
+        </div>
+      </div>
+      <div class="section-divider"></div>
+      <div class="form-section-title">🏠 ข้อมูลหลักประกัน</div>
+      <div class="form-grid">
+        <div class="form-group"><label class="form-label">ประเภทหลักประกัน<span class="req">*</span></label><select class="form-select"><option>บ้านเดี่ยว</option><option>ทาวน์เฮ้าส์</option><option>คอนโดมิเนียม</option></select></div>
+        <div class="form-group"><label class="form-label">จังหวัดที่ตั้งหลักประกัน<span class="req">*</span></label><select class="form-select"><option>กรุงเทพมหานคร</option><option>นนทบุรี</option><option>ปทุมธานี</option></select></div>
+        <div class="form-group form-full"><label class="form-label">มูลค่าหลักประกัน/ราคาประเมิน (บาท)<span class="req">*</span></label><input type="text" class="form-input" value="3,800,000"><div class="form-hint">* ราคาประเมินโดยประมาณ อาจแตกต่างจากราคาประเมินจริง</div></div>
+      </div>
+      <div class="form-nav">
+        <button class="btn-back" onclick="setFormStep(1)">← ย้อนกลับ</button>
+        <button class="btn-next" onclick="setFormStep(3)">ถัดไป →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 3: UPLOAD -->
+  <div id="fstep-3" style="display:none">
+    <div class="summary-bar">
+      <div style="display:flex;gap:24px;flex-wrap:wrap">
+        <div class="info">👤 อาชีพ: <strong id="occ-display">พนักงานบริษัท</strong></div>
+        <div class="info">🏛️ ธนาคารเดิม: <strong id="bank-display">ธนาคารกรุงไทย (KTB)</strong></div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn-edit-sm" onclick="setFormStep(1)">เปลี่ยนอาชีพ</button>
+        <button class="btn-edit-sm" onclick="setFormStep(2)">แก้ไขข้อมูลสินเชื่อ</button>
+      </div>
+    </div>
+    <div class="form-wrap" style="max-width:860px">
+      <div class="form-card" style="margin-bottom:20px;border:1.5px solid var(--o300)">
+        <div class="doc-section-title" style="color:var(--o700)">📋 เอกสารส่วนตัว (จำเป็นสำหรับทุกอาชีพ)</div>
+        <div id="personal-docs"></div>
+      </div>
+      <div class="form-card" style="margin-bottom:20px">
+        <div class="doc-section-title">📁 เอกสารตามอาชีพ</div>
+        <div id="occupation-docs"></div>
+      </div>
+      <div class="form-card" style="border:1.5px solid var(--o300)">
+        <div class="doc-section-title" style="color:var(--o700)">🔄 เอกสาร Refinance (จำเป็นสำหรับทุกอาชีพ)</div>
+        <div id="refinance-docs"></div>
+      </div>
+      <div style="background:var(--white);border:1px solid var(--gray-200);border-radius:var(--r);padding:24px;box-shadow:var(--sh);margin-top:20px">
+        <div class="form-nav" style="margin-top:0;padding-top:0;border-top:none">
+          <button class="btn-back" onclick="setFormStep(2)">← ย้อนกลับ</button>
+          <button class="btn-next" onclick="setFormStep(4)">ถัดไป →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 4: CONFIRM -->
+  <div class="form-wrap" id="fstep-4" style="display:none">
+    <div style="margin-bottom:20px"><h2 style="font-family:'Prompt',sans-serif;font-size:22px;font-weight:700;margin-bottom:6px">ตรวจสอบและยืนยันข้อมูล</h2><p style="font-size:15px;color:var(--gray-500)">กรุณาตรวจสอบข้อมูลทั้งหมดก่อนยื่นคำขอสินเชื่อ</p></div>
+    <div class="confirm-section">
+      <div class="confirm-section-head"><div class="ctitle">👤 ข้อมูลส่วนตัว</div><button class="btn-edit-inline" onclick="setFormStep(1)">✏️ แก้ไข</button></div>
+      <div class="confirm-body">
+        <div class="confirm-row"><span class="clabel">ชื่อ-นามสกุล</span><span class="cvalue">สมศักดิ์ ใจดี</span></div>
+        <div class="confirm-row"><span class="clabel">เลขบัตรประชาชน</span><span class="cvalue">1 1234 56789 01 2</span></div>
+        <div class="confirm-row"><span class="clabel">เบอร์โทรศัพท์</span><span class="cvalue">089-123-4567</span></div>
+        <div class="confirm-row"><span class="clabel">อีเมล</span><span class="cvalue">somsak.jaidee@email.com</span></div>
+        <div class="confirm-row"><span class="clabel">ที่อยู่</span><span class="cvalue">123/45 ซ.เพชรเกษม 69 เขตภาษีเจริญ กรุงเทพฯ 10160</span></div>
+        <div class="confirm-row"><span class="clabel">อาชีพ</span><span class="cvalue">พนักงานบริษัท</span></div>
+        <div class="confirm-row"><span class="clabel">รายได้ต่อเดือน</span><span class="cvalue">65,000 บาท</span></div>
+      </div>
+    </div>
+    <div class="confirm-section">
+      <div class="confirm-section-head"><div class="ctitle">🏛️ ข้อมูลธนาคารเดิม</div><button class="btn-edit-inline" onclick="setFormStep(2)">✏️ แก้ไข</button></div>
+      <div class="confirm-body">
+        <div class="confirm-row"><span class="clabel">ธนาคารเดิม</span><span class="cvalue">ธนาคารกรุงไทย (KTB)</span></div>
+        <div class="confirm-row"><span class="clabel">ประเภทสินเชื่อเดิม</span><span class="cvalue">สินเชื่อบ้าน / ที่อยู่อาศัย</span></div>
+        <div class="confirm-row"><span class="clabel">วงเงินกู้คงเหลือ</span><span class="cvalue">2,450,000 บาท</span></div>
+        <div class="confirm-row"><span class="clabel">ค่างวดปัจจุบัน</span><span class="cvalue">18,500 บาท/เดือน</span></div>
+        <div class="confirm-row"><span class="clabel">อัตราดอกเบี้ยเดิม</span><span class="cvalue">6.50% ต่อปี</span></div>
+        <div class="confirm-row"><span class="clabel">ระยะเวลากู้คงเหลือ</span><span class="cvalue">22 ปี</span></div>
+      </div>
+    </div>
+    <div class="confirm-section">
+      <div class="confirm-section-head"><div class="ctitle">📁 เอกสารที่แนบ</div><button class="btn-edit-inline" onclick="setFormStep(3)">✏️ แก้ไข</button></div>
+      <div class="confirm-body">
+        <div class="confirm-row"><span class="clabel">สำเนาบัตรประชาชน</span><span class="cvalue" style="color:var(--success)">✅ อัปโหลดแล้ว</span></div>
+        <div class="confirm-row"><span class="clabel">สำเนาทะเบียนบ้าน</span><span class="cvalue" style="color:var(--success)">✅ อัปโหลดแล้ว</span></div>
+        <div class="confirm-row"><span class="clabel">สลิปเงินเดือน / หนังสือรับรองการทำงาน</span><span class="cvalue" style="color:var(--success)">✅ อัปโหลดแล้ว</span></div>
+        <div class="confirm-row"><span class="clabel">รายการเดินบัญชีย้อนหลัง 6 เดือน</span><span class="cvalue" style="color:var(--success)">✅ อัปโหลดแล้ว</span></div>
+        <div class="confirm-row"><span class="clabel">สำเนาสัญญาเงินกู้เดิม</span><span class="cvalue" style="color:var(--success)">✅ อัปโหลดแล้ว</span></div>
+        <div class="confirm-row"><span class="clabel">Statement สินเชื่อ / ยอดหนี้คงเหลือ</span><span class="cvalue" style="color:var(--success)">✅ อัปโหลดแล้ว</span></div>
+        <div class="confirm-row"><span class="clabel">ตารางผ่อนชำระเดิม</span><span class="cvalue" style="color:var(--gray-400)">— ไม่บังคับ</span></div>
+      </div>
+    </div>
+    <div class="consent-box">
+      <input type="checkbox" id="consent" checked>
+      <label for="consent">ข้าพเจ้ายืนยันว่าข้อมูลและเอกสารทั้งหมดที่ให้ไว้เป็นความจริง และยินยอมให้ธนาคารอาคารสงเคราะห์ (ธอส.) ตรวจสอบข้อมูลเครดิตและข้อมูลส่วนตัวเพื่อประกอบการพิจารณาสินเชื่อตาม พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล (PDPA)</label>
+    </div>
+    <div class="form-nav">
+      <button class="btn-back" onclick="setFormStep(3)">← ย้อนกลับ</button>
+      <button class="btn-next" style="padding:14px 32px;font-size:16px" onclick="submitForm()">📤 ยื่นคำขอสินเชื่อ</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: SUCCESS ===== -->
+<div id="page-success" class="page">
+  <div class="success-wrap">
+    <div class="success-card">
+      <div class="success-icon">✅</div>
+      <div class="success-title">ยื่นคำขอสำเร็จ!</div>
+      <div class="success-sub">ธนาคารได้รับคำขอสินเชื่อ Refinance ของท่านเรียบร้อยแล้ว<br>เจ้าหน้าที่จะติดต่อกลับภายใน 3-5 วันทำการ</div>
+      <div class="ref-card">
+        <div class="ref-row"><span class="rlabel">เลขที่อ้างอิงคำขอ</span><span class="rvalue highlight" id="ref-number">GHB-RF-2026-031847</span></div>
+        <div class="ref-row"><span class="rlabel">วันที่รับคำขอ</span><span class="rvalue">23 มีนาคม 2569</span></div>
+        <div class="ref-row"><span class="rlabel">ประเภทคำขอ</span><span class="rvalue">สินเชื่อบ้าน Refinance</span></div>
+        <div class="ref-row"><span class="rlabel">ผู้ยื่นคำขอ</span><span class="rvalue">สมศักดิ์ ใจดี</span></div>
+        <div class="ref-row"><span class="rlabel">สถานะ</span><span class="rvalue" style="color:var(--o700)">🟠 รับคำขอแล้ว</span></div>
+      </div>
+      <div class="success-btns">
+        <button class="btn-orange" onclick="showPage('track')">📋 ติดตามสถานะคำขอ</button>
+        <button class="btn-secondary" onclick="showPage('landing')">🏠 กลับหน้าแรก</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: TRACK ===== -->
+<div id="page-track" class="page">
+  <div class="track-wrap">
+    <div>
+      <!-- STATUS HEADER -->
+      <div class="track-header">
+        <div class="tref">เลขที่อ้างอิงคำขอ</div>
+        <div class="trefnum">GHB-RF-2026-031847</div>
+        <div class="track-meta">
+          <div class="track-meta-item"><div class="tlabel">วันที่ยื่นคำขอ</div><div class="tvalue">23 มี.ค. 2569</div></div>
+          <div class="track-meta-item"><div class="tlabel">ประเภทคำขอ</div><div class="tvalue">สินเชื่อบ้าน Refinance</div></div>
+          <div class="track-meta-item"><div class="tlabel">ธนาคารเดิม</div><div class="tvalue">KTB กรุงไทย</div></div>
+          <div class="track-meta-item"><div class="tlabel">สถานะปัจจุบัน</div><div class="tvalue"><span class="status-badge-big">⏳ ตรวจสอบเอกสาร</span></div></div>
+        </div>
+      </div>
+
+      <!-- TIMELINE -->
+      <div class="card">
+        <div class="form-section-title">📊 ความคืบหน้าคำขอ</div>
+
+        <!-- OFFICER CARD -->
+        <div class="officer-card">
+          <div class="officer-avatar">👩‍💼</div>
+          <div style="flex:1;min-width:160px">
+            <div style="font-size:12px;color:var(--gray-500);margin-bottom:2px">เจ้าหน้าที่ผู้รับผิดชอบ</div>
+            <div style="font-family:'Prompt',sans-serif;font-size:16px;font-weight:700;color:var(--gray-900)">คุณนภาพร วงศ์สุวรรณ</div>
+            <div style="font-size:13px;color:var(--o700);font-weight:600">เจ้าหน้าที่สินเชื่อ — สาขาภาษีเจริญ</div>
+          </div>
+          <div style="min-width:160px">
+            <div style="font-size:11px;color:var(--gray-500)">📍 สาขาที่รับผิดชอบ</div>
+            <div style="font-size:14px;font-weight:700;color:var(--gray-900);margin-bottom:2px">ธอส. สาขาภาษีเจริญ</div>
+            <div style="font-size:12px;color:var(--gray-500)">📞 02-888-9001 ต่อ 201</div>
+          </div>
+          <a href="tel:028889001" style="background:var(--o600);color:white;border:none;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Sarabun',sans-serif;text-decoration:none;display:inline-block;white-space:nowrap">📞 ติดต่อเจ้าหน้าที่</a>
+        </div>
+
+        <div class="timeline-wrap">
+          <div class="timeline-item done">
+            <div class="timeline-dot done">✓</div>
+            <div class="timeline-line"></div>
+            <div><div class="tl-title">รับคำขอแล้ว</div><div class="tl-date">23 มีนาคม 2569 เวลา 14:32</div></div>
+          </div>
+          <div class="timeline-item done">
+            <div class="timeline-dot done">✓</div>
+            <div class="timeline-line"></div>
+            <div><div class="tl-title">ตรวจสอบเอกสารเบื้องต้น</div><div class="tl-date">23 มีนาคม 2569 เวลา 17:00</div></div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot active">⏳</div>
+            <div class="timeline-line"></div>
+            <div>
+              <div class="tl-title active">อยู่ระหว่างตรวจสอบเอกสาร</div>
+              <div class="tl-date">คาดแล้วเสร็จภายใน 2-3 วันทำการ</div>
+              <div class="tl-note">เจ้าหน้าที่กำลังตรวจสอบเอกสารที่ท่านส่งมา หากต้องการเอกสารเพิ่มเติมจะมีการแจ้งกลับ</div>
+            </div>
+          </div>
+          <!-- PRODUCT PRESENTATION STEP -->
+          <div class="timeline-item" id="product-step">
+            <div class="timeline-dot pending">4</div>
+            <div class="timeline-line"></div>
+            <div style="width:100%">
+              <div class="tl-title" style="color:var(--gray-400)">นำเสนอผลิตภัณฑ์สินเชื่อ ธอส.</div>
+              <div class="tl-date" style="color:var(--gray-400);margin-bottom:12px">รอดำเนินการ — ท่านต้องเลือกผลิตภัณฑ์เพื่อดำเนินการต่อ</div>
+              <div id="product-section">
+                <div class="product-locked">
+                  <div style="font-size:32px;margin-bottom:8px">🔒</div>
+                  <div style="font-size:14px;font-weight:600;color:var(--gray-600);margin-bottom:4px">ขั้นตอนนี้จะเปิดใช้งานหลังผ่านการพิจารณาเบื้องต้น</div>
+                  <div style="font-size:12px">เจ้าหน้าที่จะนำเสนอผลิตภัณฑ์ที่เหมาะสมกับท่าน</div>
+                  <button style="margin-top:12px;background:var(--o500);color:white;border:none;padding:8px 20px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Sarabun',sans-serif" onclick="unlockProducts()">🔓 Demo: เปิดดูผลิตภัณฑ์</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot pending">5</div>
+            <div class="timeline-line"></div>
+            <div><div class="tl-title" style="color:var(--gray-400)">อยู่ระหว่างพิจารณาสินเชื่อ</div><div class="tl-date" style="color:var(--gray-400)">รอดำเนินการ</div></div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot pending">6</div>
+            <div style="display:none" class="timeline-line"></div>
+            <div><div class="tl-title" style="color:var(--gray-400)">แจ้งผลการพิจารณา</div><div class="tl-date" style="color:var(--gray-400)">รอดำเนินการ</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXTRA DOCS -->
+      <div class="extra-docs-card">
+        <div class="extra-docs-title">⚠️ ธนาคารขอเอกสารเพิ่มเติม</div>
+        <div style="font-size:14px;color:#7c2d12;margin-bottom:16px">กรุณาอัปโหลดเอกสารด้านล่างเพื่อให้กระบวนการพิจารณาสามารถดำเนินต่อไปได้</div>
+        <div>
+          <div class="doc-item">
+            <div class="doc-item-header">
+              <div class="doc-item-info"><div class="doc-item-name">เอกสารสรุปยอดปิดบัญชีจากธนาคารเดิม</div><div class="doc-item-desc">หนังสือแสดงยอดหนี้คงเหลือ ณ วันปัจจุบัน จากธนาคารกรุงไทย</div></div>
+              <div><span class="badge badge-req">จำเป็น</span></div>
+            </div>
+            <div class="doc-item-actions">
+              <button class="btn-preview" onclick="openDocModal('เอกสารสรุปยอดปิดบัญชี','หนังสือแสดงยอดหนี้คงเหลือจากธนาคารเดิม')">👁️ ดูตัวอย่าง</button>
+              <div class="upload-zone" style="flex:1;padding:10px" id="extra1">
+                <div class="zone-text">📎 ลากวางไฟล์ หรือ <strong>เลือกไฟล์</strong></div>
+                <div class="zone-text">PDF / JPG / PNG ไม่เกิน 10MB</div>
+                <button class="btn-mock-upload" onclick="mockUploadById('extra1')">อัปโหลดตัวอย่าง</button>
+              </div>
+            </div>
+          </div>
+          <div class="doc-item">
+            <div class="doc-item-header">
+              <div class="doc-item-info"><div class="doc-item-name">หนังสือรับรองภาระหนี้เพิ่มเติม</div><div class="doc-item-desc">หนังสือรับรองจากธนาคารเดิมแสดงภาระหนี้ทั้งหมดของผู้กู้</div></div>
+              <div><span class="badge badge-req">จำเป็น</span></div>
+            </div>
+            <div class="doc-item-actions">
+              <button class="btn-preview" onclick="openDocModal('หนังสือรับรองภาระหนี้','เอกสารรับรองจากธนาคารเดิม')">👁️ ดูตัวอย่าง</button>
+              <div class="upload-zone" style="flex:1;padding:10px" id="extra2">
+                <div class="zone-text">📎 ลากวางไฟล์ หรือ <strong>เลือกไฟล์</strong></div>
+                <div class="zone-text">PDF / JPG / PNG ไม่เกิน 10MB</div>
+                <button class="btn-mock-upload" onclick="mockUploadById('extra2')">อัปโหลดตัวอย่าง</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="btn-orange" style="margin-top:16px" onclick="alert('ส่งเอกสารเพิ่มเติมเรียบร้อยแล้ว (ตัวอย่าง Demo)')">📤 ส่งเอกสารเพิ่มเติม</button>
+      </div>
+
+      <div style="margin-top:12px">
+        <button class="btn-secondary" onclick="showPage('landing')" style="max-width:200px">🏠 กลับหน้าแรก</button>
+      </div>
+    </div>
+
+    <!-- GAME CARD -->
+    <div>
+      <div class="game-card">
+        <div class="game-header">
+          <div class="game-title-row"><div class="game-title">🏠 GHB Dream Builder</div><div class="game-level">Level 3</div></div>
+          <div class="game-sub">สร้างบ้านฝัน ระหว่างรอการตรวจสอบสินเชื่อ</div>
+        </div>
+        <div class="game-house">
+          <div style="font-size:12px;opacity:.7;margin-bottom:6px">บ้านฝันของคุณ</div>
+          <div class="house-art">🏡</div>
+          <div>
+            <div class="prog-label"><span>ความคืบหน้า</span><span>45%</span></div>
+            <div class="prog-bg"><div class="prog-fill" style="width:45%"></div></div>
+          </div>
+          <div style="font-size:11px;opacity:.6;margin-top:4px">อีก 55% จะสร้างเสร็จสมบูรณ์!</div>
+        </div>
+        <div class="game-body">
+          <div class="pts-display">
+            <div><div class="pts-num">1,250</div><div class="pts-lbl">Dream Points</div></div>
+            <div style="font-size:20px;margin-left:auto">🏆</div>
+          </div>
+          <div class="gsect">📋 ภารกิจวันนี้</div>
+          <div class="mission-list">
+            <div class="mission-item mdone"><div class="mcheck done">✓</div><span>ยืนยันตัวตนผ่าน ThaID</span><span class="mpts">+200 pts</span></div>
+            <div class="mission-item mdone"><div class="mcheck done">✓</div><span>กรอกข้อมูลส่วนตัวครบ</span><span class="mpts">+150 pts</span></div>
+            <div class="mission-item mdone"><div class="mcheck done">✓</div><span>อัปโหลดสำเนาสัญญาเงินกู้เดิม</span><span class="mpts">+300 pts</span></div>
+            <div class="mission-item mdone"><div class="mcheck done">✓</div><span>ยื่นคำขอสินเชื่อสำเร็จ</span><span class="mpts">+600 pts</span></div>
+            <div class="mission-item"><div class="mcheck pending"></div><span>เลือกผลิตภัณฑ์สินเชื่อ</span><span class="mpts">+500 pts</span></div>
+            <div class="mission-item"><div class="mcheck pending"></div><span>ส่งเอกสารเพิ่มเติม</span><span class="mpts">+400 pts</span></div>
+          </div>
+          <div class="gsect">🏅 ความสำเร็จ</div>
+          <div class="badge-row">
+            <div class="achievement"><span class="emoji">🪪</span><div class="aname">ID ยืนยัน</div></div>
+            <div class="achievement"><span class="emoji">📝</span><div class="aname">สมัครเสร็จ</div></div>
+            <div class="achievement"><span class="emoji">📁</span><div class="aname">เอกสารครบ</div></div>
+            <div class="achievement locked"><span class="emoji">🔑</span><div class="aname">รออนุมัติ</div></div>
+          </div>
+          <div class="game-assistant">
+            <div style="font-size:28px;flex-shrink:0">🤖</div>
+            <div class="asst-text"><strong>GHB Assistant:</strong> ยอดเยี่ยม! ยื่นเอกสารครบแล้ว 🎉 ขั้นตอนถัดไป: เลือกผลิตภัณฑ์สินเชื่อที่เหมาะกับคุณ เพื่อรับ +500 Dream Points!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ========== NAVIGATION ==========
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(function(p) { p.classList.remove('active'); });
+  var el = document.getElementById('page-' + id);
+  if (el) { el.classList.add('active'); window.scrollTo(0, 0); }
+}
+
+// ========== FORM STEPS ==========
+function setFormStep(step) {
+  for (var i = 1; i <= 5; i++) {
+    var el = document.getElementById('fstep-' + i);
+    if (el) el.style.display = 'none';
+    var dot = document.getElementById('sdot-' + i);
+    var lbl = document.getElementById('slabel-' + i);
+    if (!dot) continue;
+    dot.className = 'step-dot';
+    lbl.className = 'step-label';
+    if (i < step) { dot.classList.add('done'); dot.textContent = '✓'; lbl.classList.add('done'); }
+    else if (i === step) { dot.classList.add('active'); dot.textContent = i; lbl.classList.add('active'); }
+    else { dot.textContent = i; }
+    if (i < 5) {
+      var ln = document.getElementById('sline-' + i);
+      if (ln) ln.className = 'step-line' + (i < step ? ' done' : '');
+    }
+  }
+  var target = document.getElementById('fstep-' + step);
+  if (target) target.style.display = '';
+  if (step === 3) { renderUploadDocs(); updateSummaryBar(); }
+  window.scrollTo(0, 0);
+}
+
+// ========== DOC DATA ==========
+var personalDocs = [
+  { name: 'สำเนาบัตรประชาชน', desc: 'สำเนาบัตรประชาชนที่ยังไม่หมดอายุ พร้อมรับรองสำเนาถูกต้อง', req: true },
+  { name: 'สำเนาทะเบียนบ้าน', desc: 'สำเนาทะเบียนบ้านที่มีชื่อผู้สมัครปรากฏอยู่', req: true }
+];
+var occupationDocs = {
+  employee: [
+    { name: 'หนังสือรับรองการทำงาน หรือ สลิปเงินเดือนล่าสุด', desc: 'เอกสารรับรองรายได้จากนายจ้าง', req: true, or: true },
+    { name: 'รายการเดินบัญชีธนาคารย้อนหลัง 6 เดือน', desc: 'Bank Statement จากธนาคารที่ใช้รับเงินเดือน', req: true }
+  ],
+  government: [
+    { name: 'หนังสือรับรองการทำงาน หรือ สลิปเงินเดือนล่าสุด', desc: 'เอกสารรับรองจากหน่วยงานราชการ', req: true, or: true },
+    { name: 'รายการเดินบัญชีธนาคารย้อนหลัง 6 เดือน', desc: 'Bank Statement จากธนาคารที่รับเงินเดือน', req: true }
+  ],
+  'state-enterprise': [
+    { name: 'หนังสือรับรองการทำงาน หรือ สลิปเงินเดือนล่าสุด', desc: 'เอกสารรับรองจากรัฐวิสาหกิจ', req: true, or: true },
+    { name: 'รายการเดินบัญชีธนาคารย้อนหลัง 6 เดือน', desc: 'Bank Statement จากธนาคารที่รับเงินเดือน', req: true }
+  ],
+  business: [
+    { name: 'หนังสือรับรองบริษัท หรือ หนังสือจดทะเบียนนิติบุคคล', desc: 'เอกสารจดทะเบียนธุรกิจ', req: true, or: true },
+    { name: 'ทะเบียนพาณิชย์', desc: 'สำเนาทะเบียนพาณิชย์ (ถ้ามี)', req: false },
+    { name: 'ภ.พ.20', desc: 'เอกสารทะเบียนภาษีมูลค่าเพิ่ม (ถ้ามี)', req: false },
+    { name: 'รายการเดินบัญชีธนาคารย้อนหลัง 6 เดือน', desc: 'Bank Statement บัญชีกิจการ', req: true },
+    { name: 'เอกสารยื่นภาษี เช่น ภ.ง.ด. หรือเอกสารภาษีที่เกี่ยวข้อง', desc: 'แบบแสดงรายการภาษีเงินได้', req: true, or: true }
+  ],
+  freelance: [
+    { name: 'หลักฐานแสดงรายได้', desc: 'เอกสารแสดงรายได้จากการประกอบอาชีพอิสระ', req: true },
+    { name: 'หลักฐานการรับงาน หรือ หนังสือรับรองการประกอบอาชีพ', desc: 'สัญญาว่าจ้าง หรือหนังสือรับรอง (ถ้ามี)', req: false, or: true },
+    { name: 'รายการเดินบัญชีธนาคารย้อนหลัง 6 เดือน', desc: 'Bank Statement แสดงรายรับ-รายจ่าย', req: true }
+  ],
+  other: [
+    { name: 'เอกสารยืนยันแหล่งที่มาของรายได้', desc: 'เอกสารยืนยันรายได้ที่เกี่ยวข้องกับอาชีพ', req: true },
+    { name: 'รายการเดินบัญชีธนาคารย้อนหลัง 6 เดือน', desc: 'Bank Statement ย้อนหลัง 6 เดือน', req: true }
+  ]
+};
+var refinanceDocs = [
+  { name: 'สำเนาสัญญาเงินกู้เดิม', desc: 'สำเนาสัญญาเงินกู้ที่ทำไว้กับธนาคารเดิม ทุกหน้า', req: true },
+  { name: 'Statement สินเชื่อ หรือ เอกสารแสดงยอดหนี้คงเหลือจากธนาคารเดิม', desc: 'เอกสารแสดงยอดหนี้ที่เหลืออยู่ณ ปัจจุบัน', req: true, or: true },
+  { name: 'ตารางผ่อนชำระเดิม หรือ เอกสารสรุปภาระหนี้เดิม', desc: 'ตารางแสดงค่างวดและกำหนดชำระ (ถ้ามี)', req: false, or: true }
+];
+
+function renderDocItem(doc, idx, prefix, uploaded) {
+  var badgeHtml = doc.req ? '<span class="badge badge-req">จำเป็น</span>' : '<span class="badge badge-opt">ไม่บังคับ</span>';
+  var nameHtml = doc.or ? doc.name.replace(' หรือ ', ' <span style="color:var(--o600);font-weight:400"> หรือ </span> ') : doc.name;
+  var zoneId = 'zone-' + prefix + '-' + idx;
+  var itemId = 'ditem-' + prefix + '-' + idx;
+  var dname = doc.name.replace(/'/g, "\\'");
+  var ddesc = doc.desc.replace(/'/g, "\\'");
+  var uploadHtml = uploaded
+    ? '<div class="zone-text" style="color:var(--success)">✅ ไฟล์ตัวอย่าง.pdf · 245 KB</div>'
+    : '<div class="zone-text">📎 ลากวางไฟล์ หรือ <strong>เลือกไฟล์</strong></div><div class="zone-text">PDF / JPG / PNG ไม่เกิน 10MB</div><button class="btn-mock-upload" onclick="mockUploadById(\'' + zoneId + '\',\'' + itemId + '\')">อัปโหลดตัวอย่าง</button>';
+  return '<div class="doc-item' + (uploaded ? ' uploaded' : '') + '" id="' + itemId + '">'
+    + '<div class="doc-item-header"><div class="doc-item-info"><div class="doc-item-name">' + nameHtml + '</div><div class="doc-item-desc">' + doc.desc + '</div></div>'
+    + '<div>' + badgeHtml + '</div></div>'
+    + '<div class="doc-item-actions"><button class="btn-preview" onclick="openDocModal(\'' + dname + '\',\'' + ddesc + '\')">👁️ ดูตัวอย่างเอกสาร</button>'
+    + '<div class="upload-zone' + (uploaded ? ' has-file' : '') + '" style="flex:1;padding:10px" id="' + zoneId + '">' + uploadHtml + '</div></div></div>';
+}
+
+function renderUploadDocs() {
+  var sel = document.getElementById('occupation-select');
+  var occ = sel ? sel.value : 'employee';
+  var docs = occupationDocs[occ] || occupationDocs.employee;
+  var pEl = document.getElementById('personal-docs');
+  var oEl = document.getElementById('occupation-docs');
+  var rEl = document.getElementById('refinance-docs');
+  if (pEl) { var ph = ''; personalDocs.forEach(function(d,i){ ph += renderDocItem(d,i,'p',true); }); pEl.innerHTML = ph; }
+  if (oEl) { var oh = ''; docs.forEach(function(d,i){ oh += renderDocItem(d,i,'o',false); }); oEl.innerHTML = oh; }
+  if (rEl) { var rh = ''; refinanceDocs.forEach(function(d,i){ rh += renderDocItem(d,i,'r',i===0); }); rEl.innerHTML = rh; }
+}
+
+function updateSummaryBar() {
+  var sel = document.getElementById('occupation-select');
+  var bsel = document.getElementById('old-bank-select');
+  var om = { employee:'พนักงานบริษัท', government:'ข้าราชการ', 'state-enterprise':'พนักงานรัฐวิสาหกิจ', business:'ธุรกิจส่วนตัว', freelance:'อาชีพอิสระ', other:'อื่นๆ' };
+  var od = document.getElementById('occ-display');
+  var bd = document.getElementById('bank-display');
+  if (od && sel) od.textContent = om[sel.value] || 'พนักงานบริษัท';
+  if (bd && bsel) bd.textContent = bsel.options[bsel.selectedIndex] ? bsel.options[bsel.selectedIndex].text : 'ธนาคารกรุงไทย (KTB)';
+}
+
+function mockUploadById(zoneId, itemId) {
+  var z = document.getElementById(zoneId);
+  var it = document.getElementById(itemId);
+  if (z) { z.className = 'upload-zone has-file'; z.style.flex = '1'; z.style.padding = '10px'; z.innerHTML = '<div class="zone-text" style="color:var(--success)">✅ ไฟล์ตัวอย่าง.pdf · 245 KB</div>'; }
+  if (it) it.classList.add('uploaded');
+}
+
+function submitForm() {
+  showPage('success');
+  var ref = 'GHB-RF-2026-0' + (Math.floor(10000 + Math.random() * 90000));
+  var el = document.getElementById('ref-number');
+  if (el) el.textContent = ref;
+}
+
+// ========== MODALS ==========
+function openDocModal(name, desc) {
+  document.getElementById('modalDocName').textContent = 'ตัวอย่าง: ' + name;
+  document.getElementById('modalDocDesc').textContent = desc;
+  document.getElementById('docModal').classList.add('open');
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+// ========== PRODUCTS ==========
+var products = [
+  {
+    id: 1,
+    icon: '🏠',
+    name: 'สินเชื่อแฮปปี้โฮม Refinance',
+    rate: 'ดอกเบี้ยเริ่มต้น 3.99% ต่อปี',
+    desc: 'เหมาะสำหรับผู้ที่ต้องการลดค่างวดรายเดือน วงเงินสูงสุด 5 ล้านบาท',
+    badge: 'ยอดนิยม',
+    rateDetail: '3.99% ต่อปี (ปีที่ 1-3)',
+    features: ['วงเงินสูงสุด 5,000,000 บาท', 'ระยะเวลาผ่อนนานสูงสุด 30 ปี', 'ไม่มีค่าธรรมเนียมการโอน', 'อัตราดอกเบี้ยคงที่ 3 ปีแรก', 'ฟรีค่าประเมินหลักประกัน', 'ค่างวดเริ่มต้น 12,500 บาท/เดือน']
+  },
+  {
+    id: 2,
+    icon: '💚',
+    name: 'สินเชื่อ Green Home Refinance',
+    rate: 'ดอกเบี้ยเริ่มต้น 3.75% ต่อปี',
+    desc: 'สำหรับบ้านที่ผ่านมาตรฐาน Green Building ลดดอกเบี้ยพิเศษเพิ่มเติม',
+    badge: 'Green Special',
+    rateDetail: '3.75% ต่อปี (ปีที่ 1-3)',
+    features: ['ดอกเบี้ยต่ำสุดในโปรแกรม Refinance', 'วงเงินสูงสุด 6,000,000 บาท', 'เหมาะสำหรับบ้านประหยัดพลังงาน', 'ส่วนลดพิเศษ 0.25% สำหรับ Green Home', 'ฟรีค่าธรรมเนียมทุกรายการ', 'ระยะเวลาผ่อนสูงสุด 30 ปี']
+  },
+  {
+    id: 3,
+    icon: '⭐',
+    name: 'สินเชื่อพิเศษ ธอส. MRR-1.50',
+    rate: 'อัตรา MRR-1.50% ต่อปี',
+    desc: 'อัตราดอกเบี้ยลอยตัวพิเศษ เหมาะสำหรับผู้มีรายได้สม่ำเสมอและต้องการความยืดหยุ่น',
+    badge: 'ดอกเบี้ยลอยตัว',
+    rateDetail: 'MRR-1.50% (ปัจจุบัน ~4.25%)',
+    features: ['อัตราดอกเบี้ยลอยตัว MRR-1.50%', 'ยืดหยุ่นในการชำระหนี้', 'ชำระเพิ่มได้ไม่มีค่าปรับ', 'วงเงินสูงสุด 10,000,000 บาท', 'รวมค่าเบี้ยประกันภัยได้', 'เหมาะสำหรับวงเงินสูง']
+  },
+  {
+    id: 4,
+    icon: '👨‍👩‍👧',
+    name: 'สินเชื่อครอบครัวสุขสันต์',
+    rate: 'ดอกเบี้ยเริ่มต้น 4.25% ต่อปี',
+    desc: 'โปรแกรมสำหรับครอบครัว มีสิทธิ์ประกันชีวิตกลุ่มพิเศษ และสวัสดิการพิเศษ',
+    badge: 'สำหรับครอบครัว',
+    rateDetail: '4.25% ต่อปี (ปีที่ 1-5)',
+    features: ['ประกันชีวิตกลุ่มพิเศษ', 'คุ้มครองทุพพลภาพ', 'วงเงินสูงสุด 4,000,000 บาท', 'ดอกเบี้ยคงที่ 5 ปีแรก', 'สวัสดิการสุขภาพพิเศษ', 'พักชำระหนี้ได้ 3 เดือน/ปี']
+  }
+];
+
+var selectedProductId = null;
+var currentProductId = null;
+
+function unlockProducts() {
+  var sec = document.getElementById('product-section');
+  var dot = document.querySelector('#product-step .timeline-dot');
+  var title = document.querySelector('#product-step .tl-title');
+  var date = document.querySelector('#product-step .tl-date');
+  if (dot) { dot.className = 'timeline-dot active'; dot.textContent = '⭐'; }
+  if (title) { title.style.color = ''; title.classList.add('active'); }
+  if (date) { date.style.color = ''; date.textContent = 'กรุณาเลือกผลิตภัณฑ์ที่เหมาะกับท่าน'; }
+  var html = '<div style="margin-bottom:12px;padding:12px;background:var(--o50);border:1px solid var(--o300);border-radius:10px;font-size:13px;color:var(--o800)">'
+    + '⭐ เจ้าหน้าที่แนะนำผลิตภัณฑ์ด้านล่างนี้สำหรับคำขอของท่าน กรุณาเลือก 1 ผลิตภัณฑ์แล้วกด "ยืนยันผลิตภัณฑ์" เพื่อดำเนินการต่อ</div>'
+    + '<div class="product-select-area">';
+  products.forEach(function(p) {
+    html += '<div class="product-card-sel" id="pcard-' + p.id + '" onclick="selectProduct(' + p.id + ')">'
+      + '<div class="pcheck" id="pcheck-' + p.id + '"></div>'
+      + '<div class="picon">' + p.icon + '</div>'
+      + '<div class="pinfo">'
+      + '<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><div class="pname">' + p.name + '</div><span style="background:var(--o100);color:var(--o700);padding:2px 8px;border-radius:12px;font-size:10px;font-weight:700">' + p.badge + '</span></div>'
+      + '<div class="prate">💰 ' + p.rate + '</div>'
+      + '<div class="pdesc">' + p.desc + '</div>'
+      + '</div>'
+      + '<button class="btn-detail" onclick="event.stopPropagation();openProductModal(' + p.id + ')">ดูรายละเอียด →</button>'
+      + '</div>';
+  });
+  html += '</div>'
+    + '<button class="product-confirm-btn" id="confirm-product-btn" disabled onclick="confirmProduct()">✅ ยืนยันผลิตภัณฑ์ที่เลือก</button>';
+  sec.innerHTML = html;
+}
+
+function selectProduct(id) {
+  selectedProductId = id;
+  products.forEach(function(p) {
+    var card = document.getElementById('pcard-' + p.id);
+    var check = document.getElementById('pcheck-' + p.id);
+    if (card && check) {
+      if (p.id === id) { card.classList.add('selected'); check.textContent = '✓'; }
+      else { card.classList.remove('selected'); check.textContent = ''; }
+    }
+  });
+  var btn = document.getElementById('confirm-product-btn');
+  if (btn) btn.disabled = false;
+}
+
+function openProductModal(id) {
+  currentProductId = id;
+  var p = products.find(function(x){ return x.id === id; });
+  if (!p) return;
+  document.getElementById('pmTitle').textContent = p.icon + ' ' + p.name;
+  var html = '<div class="product-modal-badge">' + p.badge + '</div>'
+    + '<div class="product-rate-big">' + p.rateDetail + '</div>'
+    + '<div style="font-size:14px;color:var(--gray-600);margin-bottom:16px">' + p.desc + '</div>'
+    + '<div style="font-size:14px;font-weight:700;color:var(--gray-900);margin-bottom:10px">✨ จุดเด่นของผลิตภัณฑ์</div>'
+    + '<ul class="product-feature-list">';
+  p.features.forEach(function(f){ html += '<li>' + f + '</li>'; });
+  html += '</ul>'
+    + '<div style="background:var(--o50);border:1px solid var(--o300);border-radius:10px;padding:14px;margin-bottom:20px">'
+    + '<div style="font-size:12px;color:var(--o800);font-weight:700;margin-bottom:4px">📊 ตัวอย่างการคำนวณ (วงเงิน 2.45 ล้าน / 22 ปี)</div>'
+    + '<div style="font-size:13px;color:var(--gray-700)">ค่างวดโดยประมาณ: <strong style="color:var(--o700)">' + estimatePayment(p.id) + ' บาท/เดือน</strong></div>'
+    + '<div style="font-size:12px;color:var(--gray-500);margin-top:2px">ประหยัดจากเดิมประมาณ: <strong style="color:var(--success)">' + estimateSaving(p.id) + ' บาท/เดือน</strong></div>'
+    + '</div>';
+  document.getElementById('pmBody').innerHTML = html;
+  document.getElementById('productModal').classList.add('open');
+}
+
+function estimatePayment(id) {
+  var m = { 1:'14,200', 2:'13,900', 3:'14,800', 4:'15,100' };
+  return m[id] || '14,500';
+}
+function estimateSaving(id) {
+  var m = { 1:'4,300', 2:'4,600', 3:'3,700', 4:'3,400' };
+  return m[id] || '4,000';
+}
+
+function selectProductFromModal() {
+  if (currentProductId) {
+    selectProduct(currentProductId);
+    closeModal('productModal');
+  }
+}
+
+function confirmProduct() {
+  if (!selectedProductId) return;
+  var p = products.find(function(x){ return x.id === selectedProductId; });
+  if (!p) return;
+  var sec = document.getElementById('product-section');
+  sec.innerHTML = '<div class="product-confirmed">'
+    + '<div style="font-size:32px">' + p.icon + '</div>'
+    + '<div style="flex:1">'
+    + '<div style="font-size:12px;color:var(--success);font-weight:700;margin-bottom:2px">✅ ยืนยันผลิตภัณฑ์แล้ว</div>'
+    + '<div style="font-family:\'Prompt\',sans-serif;font-size:16px;font-weight:700;color:var(--gray-900)">' + p.name + '</div>'
+    + '<div style="font-size:13px;color:var(--o700);font-weight:600">' + p.rate + '</div>'
+    + '</div>'
+    + '<button style="background:var(--gray-100);color:var(--gray-600);border:1px solid var(--gray-300);padding:6px 14px;border-radius:8px;font-size:12px;cursor:pointer;font-family:\'Sarabun\',sans-serif" onclick="unlockProducts()">เปลี่ยนผลิตภัณฑ์</button>'
+    + '</div>'
+    + '<div style="background:var(--o50);border:1px solid var(--o200);border-radius:10px;padding:14px;margin-top:12px;font-size:13px;color:var(--o800)">'
+    + '📞 เจ้าหน้าที่ <strong>คุณนภาพร วงศ์สุวรรณ</strong> จะติดต่อกลับภายใน 1-2 วันทำการ เพื่อยืนยันเงื่อนไขและดำเนินการขั้นตอนต่อไป'
+    + '</div>';
+  var dot = document.querySelector('#product-step .timeline-dot');
+  var title = document.querySelector('#product-step .tl-title');
+  if (dot) { dot.className = 'timeline-dot done'; dot.textContent = '✓'; }
+  if (title) { title.style.color = ''; title.classList.remove('active'); }
+}
+</script>
+</body>
+</html>
