@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GHB Smart Fast Track — ภาพรวมงานรีไฟแนนซ์</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root {
+  --o900:#7c2d00;--o800:#9a3900;--o700:#c24b00;--o600:#e05c00;--o500:#f97316;
+  --o400:#fb923c;--o300:#fdba74;--o100:#ffedd5;--o50:#fff7ed;
+  --gold:#c9a227;--gold-light:#f0d060;
+  --white:#fff;--gray-50:#f8fafb;--gray-100:#f1f4f5;--gray-200:#e4eaec;
+  --gray-300:#cbd5d8;--gray-400:#a0b0b8;--gray-500:#7a9099;--gray-700:#3d5560;--gray-900:#1a2e35;
+  --success:#16a34a;--warning:#d97706;--error:#dc2626;
+  --r:16px;--rs:10px;
+  --sh:0 4px 20px rgba(194,75,0,.10);--shl:0 8px 40px rgba(194,75,0,.16);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Sarabun',sans-serif;background:var(--gray-50);color:var(--gray-900);font-size:15px;line-height:1.6}
+.font-prompt{font-family:'Prompt',sans-serif}
+
+/* ── SIDEBAR ── */
+.sidebar{width:240px;min-height:100vh;background:linear-gradient(180deg,var(--o900) 0%,var(--o800) 60%,#6b2500 100%);position:fixed;left:0;top:0;z-index:200;display:flex;flex-direction:column;box-shadow:4px 0 24px rgba(0,0,0,.18)}
+.sb-logo{padding:20px 20px 16px;border-bottom:1px solid rgba(255,255,255,.1)}
+.sb-logo-icon{width:38px;height:38px;background:var(--o500);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:white;font-family:'Prompt',sans-serif;flex-shrink:0}
+.sb-logo-text{line-height:1.2}
+.sb-logo-main{font-family:'Prompt',sans-serif;font-size:13px;font-weight:700;color:white}
+.sb-logo-sub{font-size:10px;color:rgba(255,255,255,.55)}
+.sb-section{padding:12px 0 6px 20px;font-size:10px;font-weight:700;color:rgba(255,255,255,.35);letter-spacing:1px;text-transform:uppercase}
+.sb-nav{padding:0 12px;flex:1}
+.sb-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:rgba(255,255,255,.7);font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;margin-bottom:2px;text-decoration:none}
+.sb-item:hover{background:rgba(255,255,255,.1);color:white}
+.sb-item.active{background:rgba(255,255,255,.18);color:white;font-weight:700}
+.sb-item .badge-count{margin-left:auto;background:var(--error);color:white;border-radius:20px;padding:1px 7px;font-size:10px;font-weight:700}
+.sb-bottom{padding:16px 20px;border-top:1px solid rgba(255,255,255,.1)}
+.sb-user{display:flex;align-items:center;gap:10px}
+.sb-avatar{width:34px;height:34px;border-radius:50%;background:var(--o500);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:13px}
+.sb-username{font-size:12px;color:white;font-weight:600}
+.sb-role{font-size:11px;color:rgba(255,255,255,.5)}
+
+/* ── MAIN ── */
+.main-content{margin-left:240px;min-height:100vh}
+
+/* ── TOPBAR ── */
+.topbar{background:white;border-bottom:1px solid var(--gray-200);padding:0 28px;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(194,75,0,.06)}
+.topbar-title{font-family:'Prompt',sans-serif;font-size:17px;font-weight:700;color:var(--gray-900)}
+.topbar-sub{font-size:11px;color:var(--gray-500);margin-top:1px}
+.topbar-right{display:flex;align-items:center;gap:8px}
+.top-btn{display:flex;align-items:center;gap:6px;padding:7px 14px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;border:none;transition:all .2s;font-family:'Sarabun',sans-serif}
+.top-btn-ghost{background:transparent;color:var(--gray-600);border:1px solid var(--gray-200)}
+.top-btn-ghost:hover{background:var(--gray-100)}
+.top-btn-primary{background:linear-gradient(135deg,var(--o700),var(--o500));color:white;box-shadow:0 3px 10px rgba(194,75,0,.25)}
+.top-btn-primary:hover{transform:translateY(-1px);box-shadow:0 5px 16px rgba(194,75,0,.35)}
+.notif-btn{width:36px;height:36px;border-radius:9px;background:var(--gray-100);border:1px solid var(--gray-200);display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;font-size:16px}
+.notif-dot{position:absolute;top:6px;right:6px;width:8px;height:8px;background:var(--error);border-radius:50%;border:2px solid white}
+.ts-chip{background:var(--o50);border:1px solid var(--o200);border-radius:8px;padding:4px 10px;font-size:11px;color:var(--o700);font-weight:600}
+
+/* ── PAGE BODY ── */
+.page-body{padding:24px 28px}
+
+/* ── ALERT STRIP ── */
+.alert-strip{background:linear-gradient(135deg,#7f1d1d,var(--error));border-radius:12px;padding:12px 20px;display:flex;align-items:center;gap:12px;margin-bottom:22px;box-shadow:0 4px 16px rgba(220,38,38,.2)}
+.alert-strip-icon{font-size:20px;flex-shrink:0}
+.alert-strip-text{flex:1;color:white;font-size:13px}
+.alert-strip-text strong{font-weight:700}
+.alert-strip-items{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.alert-chip{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:3px 10px;font-size:11px;color:white;font-weight:600}
+
+/* ── KPI CARDS ── */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.kpi-card{background:white;border-radius:var(--r);padding:18px 20px;box-shadow:var(--sh);border:1px solid var(--gray-200);position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.kpi-card:hover{transform:translateY(-2px);box-shadow:var(--shl)}
+.kpi-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;border-radius:4px 0 0 4px}
+.kpi-card.orange::before{background:linear-gradient(180deg,var(--o600),var(--o400))}
+.kpi-card.red::before{background:linear-gradient(180deg,#dc2626,#ef4444)}
+.kpi-card.yellow::before{background:linear-gradient(180deg,#d97706,#fbbf24)}
+.kpi-card.green::before{background:linear-gradient(180deg,#16a34a,#22c55e)}
+.kpi-card.blue::before{background:linear-gradient(180deg,#2563eb,#60a5fa)}
+.kpi-card.gray::before{background:linear-gradient(180deg,var(--gray-400),var(--gray-300))}
+.kpi-card.gold::before{background:linear-gradient(180deg,var(--gold),var(--gold-light))}
+.kpi-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:12px}
+.kpi-card.orange .kpi-icon{background:var(--o100)}
+.kpi-card.red .kpi-icon{background:#fee2e2}
+.kpi-card.yellow .kpi-icon{background:#fef3c7}
+.kpi-card.green .kpi-icon{background:#dcfce7}
+.kpi-card.blue .kpi-icon{background:#dbeafe}
+.kpi-card.gray .kpi-icon{background:var(--gray-100)}
+.kpi-card.gold .kpi-icon{background:#fef9c3}
+.kpi-num{font-family:'Prompt',sans-serif;font-size:28px;font-weight:700;line-height:1;margin-bottom:4px}
+.kpi-card.orange .kpi-num{color:var(--o700)}
+.kpi-card.red .kpi-num{color:#dc2626}
+.kpi-card.yellow .kpi-num{color:#d97706}
+.kpi-card.green .kpi-num{color:#16a34a}
+.kpi-card.blue .kpi-num{color:#2563eb}
+.kpi-card.gray .kpi-num{color:var(--gray-600)}
+.kpi-card.gold .kpi-num{color:var(--gold)}
+.kpi-label{font-size:13px;font-weight:600;color:var(--gray-700);margin-bottom:2px}
+.kpi-sub{font-size:11px;color:var(--gray-500)}
+.kpi-trend{margin-top:8px;font-size:11px;padding:2px 8px;border-radius:20px;display:inline-flex;align-items:center;gap:4px}
+.trend-up{background:#fee2e2;color:#dc2626}
+.trend-down{background:#dcfce7;color:#16a34a}
+.trend-warn{background:#fef3c7;color:#d97706}
+
+/* ── FILTER BAR ── */
+.filter-bar{background:white;border-radius:var(--r);padding:16px 20px;box-shadow:var(--sh);border:1px solid var(--gray-200);margin-bottom:22px}
+.filter-bar-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.filter-label{font-size:12px;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:.5px}
+.filter-row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.filter-group{display:flex;flex-direction:column;gap:4px}
+.filter-group label{font-size:11px;font-weight:600;color:var(--gray-600)}
+.filter-input{padding:7px 12px;border:1.5px solid var(--gray-200);border-radius:8px;font-size:13px;font-family:'Sarabun',sans-serif;color:var(--gray-900);background:var(--gray-50);outline:none;transition:border-color .2s;min-width:130px}
+.filter-input:focus{border-color:var(--o400);background:white;box-shadow:0 0 0 3px var(--o100)}
+.filter-search{min-width:220px}
+.btn-filter-apply{background:var(--o600);color:white;border:none;padding:8px 18px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Sarabun',sans-serif;transition:all .2s}
+.btn-filter-apply:hover{background:var(--o700)}
+.btn-filter-clear{background:transparent;color:var(--gray-500);border:1px solid var(--gray-300);padding:8px 14px;border-radius:8px;font-size:13px;cursor:pointer;font-family:'Sarabun',sans-serif}
+
+/* ── SECTION ── */
+.section-title{font-family:'Prompt',sans-serif;font-size:16px;font-weight:700;color:var(--gray-900);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.section-title::after{content:'';flex:1;height:1px;background:var(--gray-200);margin-left:8px}
+.section-badge{background:var(--o100);color:var(--o700);padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;font-family:'Sarabun',sans-serif}
+
+/* ── CHARTS ROW ── */
+.charts-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:14px;margin-bottom:22px}
+.chart-card{background:white;border-radius:var(--r);padding:20px;box-shadow:var(--sh);border:1px solid var(--gray-200)}
+.chart-card.wide{grid-column:span 2}
+.chart-title{font-size:13px;font-weight:700;color:var(--gray-700);margin-bottom:16px;display:flex;align-items:center;gap:6px}
+.chart-canvas-wrap{position:relative}
+
+/* ── SLA SECTION ── */
+.sla-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+.sla-card{background:white;border-radius:var(--r);padding:20px;box-shadow:var(--sh);border:1px solid var(--gray-200)}
+.sla-step-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--gray-100)}
+.sla-step-row:last-child{border-bottom:none}
+.sla-step-name{font-size:13px;font-weight:600;flex:1}
+.sla-bar-wrap{width:140px;height:8px;background:var(--gray-100);border-radius:10px;overflow:hidden}
+.sla-bar-fill{height:100%;border-radius:10px;transition:width .5s}
+.sla-days{font-size:12px;font-weight:700;min-width:40px;text-align:right}
+.sla-count{font-size:11px;color:var(--gray-500);min-width:50px;text-align:right}
+.delay-list{display:flex;flex-direction:column;gap:8px}
+.delay-item{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--gray-50);border-radius:10px}
+.delay-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.delay-name{flex:1;font-size:13px}
+.delay-count{font-weight:700;font-size:14px}
+.delay-pct{font-size:11px;color:var(--gray-500);min-width:32px;text-align:right}
+
+/* ── OFFICER TABLE ── */
+.officer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
+.officer-card{background:white;border-radius:var(--r);padding:16px;box-shadow:var(--sh);border:1px solid var(--gray-200);transition:transform .2s}
+.officer-card:hover{transform:translateY(-2px)}
+.officer-card.danger{border-color:#fca5a5;background:#fff5f5}
+.officer-card.warn{border-color:#fde68a;background:#fffbeb}
+.officer-header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.officer-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--o700),var(--o500));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:14px;flex-shrink:0}
+.officer-name{font-size:13px;font-weight:700;color:var(--gray-900)}
+.officer-branch{font-size:11px;color:var(--gray-500)}
+.perf-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700;margin-left:auto}
+.perf-good{background:#dcfce7;color:#16a34a}
+.perf-warn{background:#fef3c7;color:#d97706}
+.perf-bad{background:#fee2e2;color:#dc2626}
+.officer-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.off-stat{text-align:center;padding:8px 4px;background:var(--gray-50);border-radius:8px}
+.off-stat-num{font-family:'Prompt',sans-serif;font-size:16px;font-weight:700;color:var(--gray-900)}
+.off-stat-lbl{font-size:10px;color:var(--gray-500)}
+
+/* ── BRANCH ── */
+.branch-table-wrap{background:white;border-radius:var(--r);padding:20px;box-shadow:var(--sh);border:1px solid var(--gray-200);margin-bottom:22px;overflow:hidden}
+.branch-row{display:grid;grid-template-columns:1.4fr 80px 80px 100px 100px 80px 60px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--gray-100);transition:background .15s;gap:8px}
+.branch-row:hover{background:var(--o50)}
+.branch-row:last-child{border-bottom:none}
+.branch-header{font-size:11px;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:.4px;background:var(--gray-50);border-radius:8px;padding:10px 16px}
+.branch-name{font-size:13px;font-weight:700;color:var(--gray-900);display:flex;align-items:center;gap:8px}
+.warn-dot{width:8px;height:8px;border-radius:50%;background:var(--error);animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(1.3)}}
+.tat-bar{height:6px;background:var(--gray-100);border-radius:10px;overflow:hidden;margin-top:4px}
+.tat-fill{height:100%;border-radius:10px}
+
+/* ── AGING TABLE ── */
+.aging-wrap{background:white;border-radius:var(--r);padding:0;box-shadow:var(--sh);border:1px solid var(--gray-200);margin-bottom:22px;overflow:hidden}
+.aging-toolbar{padding:16px 20px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--gray-200)}
+.aging-search{flex:1;padding:8px 14px;border:1.5px solid var(--gray-200);border-radius:8px;font-size:13px;font-family:'Sarabun',sans-serif;outline:none;max-width:280px}
+.aging-search:focus{border-color:var(--o400);box-shadow:0 0 0 3px var(--o100)}
+.tab-pills{display:flex;gap:4px}
+.tab-pill{padding:6px 14px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid var(--gray-200);background:transparent;color:var(--gray-600);transition:all .2s;font-family:'Sarabun',sans-serif}
+.tab-pill.active{background:var(--o600);color:white;border-color:var(--o600)}
+.aging-table{width:100%;border-collapse:collapse}
+.aging-table th{padding:10px 14px;text-align:left;font-size:11px;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:.4px;background:var(--gray-50);white-space:nowrap;cursor:pointer;user-select:none}
+.aging-table th:hover{color:var(--o600)}
+.aging-table td{padding:11px 14px;font-size:13px;border-bottom:1px solid var(--gray-100);vertical-align:middle}
+.aging-table tr:hover td{background:var(--o50)}
+.aging-table tr.row-red td{background:#fff5f5}
+.aging-table tr.row-orange td{background:#fff7ed}
+.aging-table tr.row-yellow td{background:#fffbeb}
+.aging-table tr.row-gray td{background:var(--gray-50)}
+.aging-table tr:last-child td{border-bottom:none}
+.case-id{font-family:'Prompt',sans-serif;font-size:12px;font-weight:700;color:var(--o700);cursor:pointer}
+.case-id:hover{text-decoration:underline}
+.cust-name{font-weight:600}
+.status-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap}
+.sp-review{background:#dbeafe;color:#1d4ed8}
+.sp-doc{background:#fef3c7;color:#d97706}
+.sp-present{background:#dcfce7;color:#15803d}
+.sp-consider{background:var(--o100);color:var(--o700)}
+.sp-new{background:#f3e8ff;color:#7c3aed}
+.sp-done{background:#dcfce7;color:#15803d}
+.party-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700}
+.pp-staff{background:#fee2e2;color:#dc2626}
+.pp-cust{background:#fef3c7;color:#d97706}
+.pp-sys{background:#dbeafe;color:#2563eb}
+.days-chip{font-family:'Prompt',sans-serif;font-size:14px;font-weight:700}
+.days-red{color:#dc2626}
+.days-orange{color:var(--o600)}
+.days-yellow{color:#d97706}
+.days-green{color:#16a34a}
+.prio-badge{width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.prio-1{background:#fee2e2;color:#dc2626}
+.prio-2{background:#fef3c7;color:#d97706}
+.prio-3{background:var(--o100);color:var(--o600)}
+.prio-4{background:#dcfce7;color:#16a34a}
+.sort-icon{margin-left:4px;opacity:.4}
+
+/* ── DOC SECTION ── */
+.doc-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:22px}
+.doc-missing-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--gray-100)}
+.doc-missing-row:last-child{border-bottom:none}
+.doc-missing-rank{width:24px;height:24px;border-radius:6px;background:var(--o100);color:var(--o700);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.doc-missing-name{flex:1;font-size:13px}
+.doc-missing-count{font-weight:700;font-size:14px;color:var(--o700)}
+.doc-stat-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--gray-100)}
+.doc-stat-row:last-child{border-bottom:none}
+.doc-stat-label{font-size:13px;color:var(--gray-700)}
+.doc-stat-value{font-weight:700;font-size:15px}
+.completion-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:12px}
+.comp-bar{flex:1;height:8px;background:var(--gray-100);border-radius:10px;overflow:hidden}
+.comp-fill{height:100%;border-radius:10px}
+.comp-full{background:#16a34a}
+.comp-high{background:#22c55e}
+.comp-mid{background:var(--o500)}
+.comp-low{background:#ef4444}
+
+/* ── MODAL ── */
+.modal-backdrop-custom{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:500;display:none;align-items:flex-start;justify-content:flex-end;padding:12px}
+.modal-backdrop-custom.open{display:flex}
+.case-drawer{width:520px;max-height:calc(100vh - 24px);background:white;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.25);overflow-y:auto;animation:slideIn .25s ease}
+@keyframes slideIn{from{transform:translateX(30px);opacity:0}to{transform:translateX(0);opacity:1}}
+.drawer-header{padding:22px 24px 16px;border-bottom:1px solid var(--gray-200);position:sticky;top:0;background:white;z-index:1}
+.drawer-close{background:var(--gray-100);border:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.drawer-close:hover{background:var(--gray-200)}
+.drawer-body{padding:20px 24px}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.info-item{background:var(--gray-50);border-radius:10px;padding:12px}
+.info-item-label{font-size:11px;color:var(--gray-500);font-weight:600;margin-bottom:2px}
+.info-item-value{font-size:14px;font-weight:700;color:var(--gray-900)}
+.sla-countdown{background:linear-gradient(135deg,var(--error),#ef4444);border-radius:12px;padding:14px 16px;color:white;margin-bottom:16px;display:flex;align-items:center;gap:12px}
+.sla-countdown.warn{background:linear-gradient(135deg,#d97706,var(--warning))}
+.sla-countdown.ok{background:linear-gradient(135deg,#16a34a,#22c55e)}
+.sla-cdown-num{font-family:'Prompt',sans-serif;font-size:24px;font-weight:800}
+.progress-wrap{margin-bottom:16px}
+.progress-wrap-label{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--gray-700);margin-bottom:6px}
+.prog-bar{height:10px;background:var(--gray-100);border-radius:10px;overflow:hidden}
+.prog-fill-orange{background:linear-gradient(90deg,var(--o700),var(--o500));height:100%;border-radius:10px}
+.prog-fill-green{background:linear-gradient(90deg,#16a34a,#22c55e);height:100%;border-radius:10px}
+.timeline-mini{display:flex;flex-direction:column;gap:0;margin-bottom:16px}
+.tl-item{display:flex;gap:12px;padding-bottom:16px;position:relative}
+.tl-dot{width:20px;height:20px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;z-index:1}
+.tl-dot.done{background:var(--o600);color:white}
+.tl-dot.active{background:var(--warning);color:white;box-shadow:0 0 0 4px rgba(217,119,6,.2)}
+.tl-dot.pending{background:var(--gray-200);color:var(--gray-500)}
+.tl-line{position:absolute;left:9px;top:20px;width:2px;height:calc(100% - 4px);background:var(--gray-200)}
+.tl-item.done .tl-line{background:var(--o300)}
+.tl-content{flex:1}
+.tl-step{font-size:13px;font-weight:600;color:var(--gray-900)}
+.tl-step.active{color:var(--warning)}
+.tl-date{font-size:11px;color:var(--gray-500)}
+.tl-note{font-size:12px;color:var(--gray-600);margin-top:3px;background:var(--gray-50);padding:6px 10px;border-radius:6px}
+.recommendation-box{background:linear-gradient(135deg,var(--o50),white);border:1.5px solid var(--o300);border-radius:12px;padding:14px 16px;margin-bottom:16px}
+.rec-title{font-size:12px;font-weight:700;color:var(--o800);margin-bottom:8px}
+.rec-item{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--gray-700);padding:4px 0}
+.rec-icon{font-size:14px;flex-shrink:0;margin-top:1px}
+.drawer-actions{display:flex;gap:8px;padding:16px 24px;border-top:1px solid var(--gray-200);position:sticky;bottom:0;background:white}
+.btn-action{flex:1;padding:10px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;border:none;font-family:'Sarabun',sans-serif;transition:all .2s}
+.btn-action-primary{background:var(--o600);color:white}
+.btn-action-secondary{background:var(--gray-100);color:var(--gray-700)}
+
+/* ── MISC ── */
+.empty-state{text-align:center;padding:40px;color:var(--gray-400);font-size:13px}
+.insight-box{background:linear-gradient(135deg,var(--o50),white);border:1px solid var(--o200);border-radius:12px;padding:12px 14px;display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--o800);margin-bottom:14px}
+.insight-icon{font-size:16px;flex-shrink:0}
+.pagination-row{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-top:1px solid var(--gray-200);font-size:12px;color:var(--gray-500)}
+
+@media(max-width:1200px){
+  .kpi-grid{grid-template-columns:repeat(4,1fr)}
+  .charts-grid{grid-template-columns:1fr 1fr}
+  .charts-grid .chart-card.wide{grid-column:span 2}
+}
+@media(max-width:992px){
+  .sidebar{transform:translateX(-100%)}
+  .main-content{margin-left:0}
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .officer-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sb-logo d-flex align-items-center gap-2">
+    <div class="sb-logo-icon">ธอส</div>
+    <div class="sb-logo-text">
+      <div class="sb-logo-main">GHB Smart Fast Track</div>
+      <div class="sb-logo-sub">Internal Command Center</div>
+    </div>
+  </div>
+  <nav class="sb-nav mt-2">
+    <div class="sb-section">หน้าหลัก</div>
+    <a class="sb-item active">📊 ภาพรวมงานรีไฟแนนซ์</a>
+    <a class="sb-item">📋 รายการคำขอทั้งหมด <span class="badge-count">94</span></a>
+    <a class="sb-item">⏱ SLA Monitor</a>
+    <div class="sb-section">จัดการงาน</div>
+    <a class="sb-item">👩‍💼 ประสิทธิภาพเจ้าหน้าที่</a>
+    <a class="sb-item">🏦 ประสิทธิภาพสาขา</a>
+    <a class="sb-item">📁 เอกสารและการแนบไฟล์</a>
+    <div class="sb-section">รายงาน</div>
+    <a class="sb-item">📈 รายงานประจำเดือน</a>
+    <a class="sb-item">⬇️ Export ข้อมูล</a>
+    <div class="sb-section">ตั้งค่า</div>
+    <a class="sb-item">🔔 การแจ้งเตือน <span class="badge-count">12</span></a>
+    <a class="sb-item">⚙️ ตั้งค่าระบบ</a>
+  </nav>
+  <div class="sb-bottom">
+    <div class="sb-user">
+      <div class="sb-avatar">สม</div>
+      <div>
+        <div class="sb-username">สมชาย วงศ์ไทย</div>
+        <div class="sb-role">ผู้จัดการสินเชื่อ</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div>
+      <div class="topbar-title">ภาพรวมงานรีไฟแนนซ์</div>
+      <div class="topbar-sub">ติดตามคำขอและป้องกันงานล่าช้า · GHB Smart Fast Track Dashboard</div>
+    </div>
+    <div class="topbar-right">
+      <div class="ts-chip">🕐 อัปเดต 24 มี.ค. 2569 · 08:47</div>
+      <button class="top-btn top-btn-ghost" onclick="alert('Export report (demo)')">⬇️ Export รายงาน</button>
+      <button class="top-btn top-btn-ghost" onclick="refreshData()">🔄 รีเฟรช</button>
+      <div class="notif-btn" data-bs-toggle="offcanvas" data-bs-target="#notifPanel">🔔<div class="notif-dot"></div></div>
+      <button class="top-btn top-btn-primary">👁 Live View</button>
+    </div>
+  </div>
+
+  <!-- PAGE BODY -->
+  <div class="page-body">
+
+    <!-- ALERT STRIP -->
+    <div class="alert-strip">
+      <div class="alert-strip-icon">🚨</div>
+      <div class="alert-strip-text">
+        <strong>การแจ้งเตือนสำคัญ — ต้องดำเนินการทันที</strong>
+        <div class="alert-strip-items mt-1">
+          <span class="alert-chip">⏱ 12 เคสไม่มี movement &gt;24 ชม.</span>
+          <span class="alert-chip">🔴 7 เคสเกิน SLA ขั้นตรวจสอบเอกสาร</span>
+          <span class="alert-chip">📌 5 เคสยังไม่ได้ assign</span>
+          <span class="alert-chip">👤 3 เจ้าหน้าที่ backlog เกิน threshold</span>
+          <span class="alert-chip">🏦 2 สาขา TAT สูงกว่าเป้าหมาย</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- KPI CARDS -->
+    <div class="kpi-grid">
+      <div class="kpi-card orange">
+        <div class="kpi-icon">📥</div>
+        <div class="kpi-num">8</div>
+        <div class="kpi-label">คำขอใหม่วันนี้</div>
+        <div class="kpi-sub">ทั้งหมด 94 เคสในระบบ</div>
+        <div class="kpi-trend trend-up">▲ +3 จากเมื่อวาน</div>
+      </div>
+      <div class="kpi-card blue">
+        <div class="kpi-icon">⚡</div>
+        <div class="kpi-num">54</div>
+        <div class="kpi-label">เคสกำลังดำเนินการ</div>
+        <div class="kpi-sub">Pending + In Progress</div>
+        <div class="kpi-trend trend-warn">● 12 ค้างนาน</div>
+      </div>
+      <div class="kpi-card yellow">
+        <div class="kpi-icon">📂</div>
+        <div class="kpi-num">18</div>
+        <div class="kpi-label">รอเอกสารลูกค้า</div>
+        <div class="kpi-sub">ลูกค้าต้องดำเนินการ</div>
+        <div class="kpi-trend trend-warn">▲ 5 เพิ่มจากเมื่อวาน</div>
+      </div>
+      <div class="kpi-card yellow">
+        <div class="kpi-icon">⚠️</div>
+        <div class="kpi-num">11</div>
+        <div class="kpi-label">ใกล้เกิน SLA</div>
+        <div class="kpi-sub">เหลือ &lt;24 ชม.</div>
+        <div class="kpi-trend trend-up">▲ เร่งด่วนมาก</div>
+      </div>
+      <div class="kpi-card red">
+        <div class="kpi-icon">🔴</div>
+        <div class="kpi-num">9</div>
+        <div class="kpi-label">เคสเกิน SLA</div>
+        <div class="kpi-sub">ต้องดำเนินการทันที</div>
+        <div class="kpi-trend trend-up">▲ 2 จากเมื่อวาน</div>
+      </div>
+      <div class="kpi-card gray">
+        <div class="kpi-icon">😴</div>
+        <div class="kpi-num">12</div>
+        <div class="kpi-label">ไม่มีความเคลื่อนไหว &gt;24ชม.</div>
+        <div class="kpi-sub">ต้องติดตามด่วน</div>
+        <div class="kpi-trend trend-up">▲ ต้องตรวจสอบ</div>
+      </div>
+      <div class="kpi-card gold">
+        <div class="kpi-icon">⏱</div>
+        <div class="kpi-num">5.8</div>
+        <div class="kpi-label">ระยะเวลาเฉลี่ย (วัน)</div>
+        <div class="kpi-sub">เป้าหมาย 5 วัน</div>
+        <div class="kpi-trend trend-up">▲ สูงกว่าเป้า 0.8 วัน</div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-icon">✅</div>
+        <div class="kpi-num">73%</div>
+        <div class="kpi-label">อัตราปิดงานสัปดาห์นี้</div>
+        <div class="kpi-sub">เป้าหมาย 80%</div>
+        <div class="kpi-trend trend-down">▼ ต่ำกว่าเป้า 7%</div>
+      </div>
+    </div>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar">
+      <div class="filter-bar-header">
+        <div class="filter-label">🔍 กรองข้อมูล</div>
+        <span id="filter-count" class="section-badge">แสดง 94 เคส</span>
+      </div>
+      <div class="filter-row">
+        <div class="filter-group">
+          <label>ช่วงวันที่</label>
+          <input type="date" class="filter-input" id="f-date-from" value="2026-03-01">
+        </div>
+        <div class="filter-group">
+          <label>ถึง</label>
+          <input type="date" class="filter-input" id="f-date-to" value="2026-03-24">
+        </div>
+        <div class="filter-group">
+          <label>สาขา</label>
+          <select class="filter-input" id="f-branch">
+            <option value="">ทั้งหมด</option>
+            <option>ภาษีเจริญ</option><option>บางแค</option><option>ปิ่นเกล้า</option>
+            <option>รัชดา</option><option>ลาดพร้าว</option><option>บางนา</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>เจ้าหน้าที่</label>
+          <select class="filter-input" id="f-officer">
+            <option value="">ทั้งหมด</option>
+            <option>นภาพร วงศ์สุวรรณ</option><option>วิภาวี ใจดี</option><option>อนุชา ทองดี</option>
+            <option>สุภาพร แก้วมณี</option><option>กิตติพงศ์ ชัยมงคล</option><option>มณีรัตน์ สุขสม</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>สถานะ</label>
+          <select class="filter-input" id="f-status">
+            <option value="">ทั้งหมด</option>
+            <option>ตรวจสอบเอกสาร</option><option>รอเอกสารเพิ่มเติม</option>
+            <option>นำเสนอผลิตภัณฑ์</option><option>พิจารณาสินเชื่อ</option>
+            <option>รับคำขอ</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>ผู้ที่รอ</label>
+          <select class="filter-input" id="f-party">
+            <option value="">ทั้งหมด</option>
+            <option>STAFF</option><option>CUSTOMER</option><option>SYSTEM</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>SLA Status</label>
+          <select class="filter-input" id="f-sla">
+            <option value="">ทั้งหมด</option>
+            <option>เกิน SLA</option><option>ใกล้เกิน SLA</option><option>ปกติ</option>
+          </select>
+        </div>
+        <div class="filter-group" style="flex:1">
+          <label>ค้นหา</label>
+          <input type="text" class="filter-input filter-search" id="f-search" placeholder="case ID หรือชื่อลูกค้า..." oninput="filterTable()">
+        </div>
+        <button class="btn-filter-apply" onclick="filterTable()">กรอง</button>
+        <button class="btn-filter-clear" onclick="clearFilters()">ล้าง</button>
+      </div>
+    </div>
+
+    <!-- CHARTS -->
+    <div class="section-title">📊 ภาพรวมสถานะงาน</div>
+    <div class="charts-grid mb-0" style="margin-bottom:14px">
+      <div class="chart-card">
+        <div class="chart-title">🍩 เคสตามสถานะ</div>
+        <div class="chart-canvas-wrap"><canvas id="chartStatus" height="200"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">👥 เคสตามผู้ที่รอ</div>
+        <div class="chart-canvas-wrap"><canvas id="chartParty" height="200"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">🏦 เคสตามสาขา</div>
+        <div class="chart-canvas-wrap"><canvas id="chartBranch" height="200"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">📈 คำขอใหม่ vs. ปิดงาน (7 วัน)</div>
+        <div class="chart-canvas-wrap"><canvas id="chartTrend" height="200"></canvas></div>
+      </div>
+    </div>
+
+    <!-- SLA SECTION -->
+    <div class="section-title mt-4">⏱ SLA และความล่าช้า</div>
+    <div class="sla-grid">
+      <div class="sla-card">
+        <div class="chart-title">🔬 Average Queue Days ตามขั้นตอน</div>
+        <div class="insight-box">
+          <span class="insight-icon">💡</span>
+          <span>ขั้น <strong>"ตรวจสอบเอกสาร"</strong> เป็น bottleneck หลัก — ใช้เวลาเฉลี่ย 2.8 วัน เกินเป้าหมาย 1.5 วัน</span>
+        </div>
+        <div id="sla-step-rows"></div>
+      </div>
+      <div class="sla-card">
+        <div class="chart-title">🔍 สาเหตุความล่าช้า</div>
+        <div class="delay-list" id="delay-list"></div>
+      </div>
+    </div>
+
+    <!-- OFFICER PERFORMANCE -->
+    <div class="section-title">👩‍💼 ประสิทธิภาพเจ้าหน้าที่</div>
+    <div class="insight-box">
+      <span class="insight-icon">⚠️</span>
+      <span>เจ้าหน้าที่ <strong>"นภาพร วงศ์สุวรรณ"</strong> มีคิวงานมากที่สุด (18 เคส) และมี overdue 3 เคส — แนะนำให้พิจารณา reassign บางเคส</span>
+    </div>
+    <div class="officer-grid" id="officer-grid"></div>
+
+    <!-- BRANCH PERFORMANCE -->
+    <div class="section-title">🏦 ประสิทธิภาพสาขา</div>
+    <div class="insight-box">
+      <span class="insight-icon">📍</span>
+      <span>สาขา <strong>"ภาษีเจริญ"</strong> มี active cases สูงสุด และ TAT เกินเป้าหมาย — ควรเพิ่มกำลังหรือตรวจสอบ workload</span>
+    </div>
+    <div class="branch-table-wrap">
+      <div class="branch-row branch-header" style="font-size:11px;font-weight:700;color:var(--gray-500);text-transform:uppercase">
+        <span>สาขา</span><span>เคสทั้งหมด</span><span>เกิน SLA</span>
+        <span>Complete Rate</span><span>Avg TAT (วัน)</span><span>Backlog</span><span>สัญญาณ</span>
+      </div>
+      <div id="branch-rows"></div>
+    </div>
+
+    <!-- AGING QUEUE TABLE -->
+    <div class="section-title">🔥 รายการเคสค้างนาน — Aging Queue</div>
+    <div class="insight-box">
+      <span class="insight-icon">🚨</span>
+      <span>เคสเกิน SLA ส่วนใหญ่เกิดจาก <strong>ไม่มี movement หลังลูกค้าอัปโหลดเอกสารแล้ว</strong> — ต้องติดตามเจ้าหน้าที่ที่รับผิดชอบ</span>
+    </div>
+    <div class="aging-wrap">
+      <div class="aging-toolbar">
+        <input type="text" class="aging-search" id="aging-search" placeholder="🔍 ค้นหา case ID หรือชื่อลูกค้า..." oninput="filterTable()">
+        <div class="tab-pills">
+          <button class="tab-pill active" onclick="setTab('all',this)">ทั้งหมด <span class="ms-1 badge bg-secondary rounded-pill" style="font-size:10px">94</span></button>
+          <button class="tab-pill" onclick="setTab('over',this)" style="border-color:#fca5a5">เกิน SLA <span class="ms-1 badge rounded-pill" style="background:#fee2e2;color:#dc2626;font-size:10px">9</span></button>
+          <button class="tab-pill" onclick="setTab('near',this)" style="border-color:#fde68a">ใกล้เกิน <span class="ms-1 badge rounded-pill" style="background:#fef3c7;color:#d97706;font-size:10px">11</span></button>
+          <button class="tab-pill" onclick="setTab('no_move',this)" style="border-color:var(--gray-300)">ไม่มี Movement <span class="ms-1 badge rounded-pill" style="background:var(--gray-100);color:var(--gray-600);font-size:10px">12</span></button>
+        </div>
+        <div class="ms-auto d-flex gap-2">
+          <select class="filter-input" style="min-width:110px;padding:6px 10px;font-size:12px" onchange="filterTable()">
+            <option>เรียงตาม: วันค้าง</option>
+            <option>เรียงตาม: SLA</option>
+            <option>เรียงตาม: สาขา</option>
+          </select>
+        </div>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="aging-table" id="aging-table">
+          <thead>
+            <tr>
+              <th onclick="sortTable('id')">Case ID <span class="sort-icon">↕</span></th>
+              <th onclick="sortTable('name')">ลูกค้า <span class="sort-icon">↕</span></th>
+              <th onclick="sortTable('branch')">สาขา <span class="sort-icon">↕</span></th>
+              <th>เจ้าหน้าที่</th>
+              <th onclick="sortTable('status')">สถานะ <span class="sort-icon">↕</span></th>
+              <th>ผู้ที่รอ</th>
+              <th onclick="sortTable('days')">วันค้าง <span class="sort-icon">↕</span></th>
+              <th>Last Activity</th>
+              <th>SLA Due</th>
+              <th>สาเหตุล่าช้า</th>
+              <th>Priority</th>
+            </tr>
+          </thead>
+          <tbody id="aging-body"></tbody>
+        </table>
+      </div>
+      <div class="pagination-row">
+        <span id="table-count">แสดง 94 รายการ</span>
+        <div class="d-flex gap-1">
+          <button class="tab-pill active" style="padding:4px 10px;font-size:11px">1</button>
+          <button class="tab-pill" style="padding:4px 10px;font-size:11px">2</button>
+          <button class="tab-pill" style="padding:4px 10px;font-size:11px">3</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- DOCUMENT SECTION -->
+    <div class="section-title">📁 ปัญหาเอกสาร</div>
+    <div class="insight-box">
+      <span class="insight-icon">📄</span>
+      <span><strong>"เอกสารสรุปยอดปิดบัญชีจากธนาคารเดิม"</strong> เป็นเอกสารที่ขาดบ่อยที่สุด พบใน 28 เคส คิดเป็น 30% ของเคสที่ติดปัญหาเอกสาร</span>
+    </div>
+    <div class="doc-grid">
+      <div class="sla-card">
+        <div class="chart-title">📊 เอกสารที่ขาดบ่อยที่สุด</div>
+        <div id="doc-missing-list"></div>
+      </div>
+      <div class="sla-card">
+        <div class="chart-title">📈 Distribution ความครบถ้วนเอกสาร</div>
+        <canvas id="chartDoc" height="180"></canvas>
+      </div>
+      <div class="sla-card">
+        <div class="chart-title">📋 สถิติเอกสาร</div>
+        <div id="doc-stats"></div>
+      </div>
+    </div>
+
+  </div><!-- /page-body -->
+</div><!-- /main-content -->
+
+<!-- CASE DETAIL DRAWER -->
+<div class="modal-backdrop-custom" id="drawer-backdrop" onclick="closeDrawer(event)">
+  <div class="case-drawer" id="case-drawer">
+    <div class="drawer-header">
+      <div class="d-flex align-items-center justify-content-between">
+        <div>
+          <div class="font-prompt fw-700" style="font-size:16px" id="drawer-case-id">GHB-RF-2026-000001</div>
+          <div style="font-size:12px;color:var(--gray-500)">รายละเอียดเคสและคำแนะนำสำหรับผู้จัดการ</div>
+        </div>
+        <button class="drawer-close" onclick="closeDrawer()">✕</button>
+      </div>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+    <div class="drawer-actions">
+      <button class="btn-action btn-action-primary" onclick="alert('Assign งาน (demo)')">📌 Assign งาน</button>
+      <button class="btn-action btn-action-secondary" onclick="alert('ส่ง Reminder ลูกค้า (demo)')">📱 Reminder ลูกค้า</button>
+      <button class="btn-action btn-action-secondary" onclick="closeDrawer()">ปิด</button>
+    </div>
+  </div>
+</div>
+
+<!-- NOTIFICATION OFFCANVAS -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="notifPanel" style="width:360px">
+  <div class="offcanvas-header" style="background:var(--o800);color:white">
+    <h6 class="offcanvas-title font-prompt fw-700">🔔 การแจ้งเตือนสำคัญ</h6>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body p-0">
+    <div id="notif-list"></div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════
+//  MOCK DATA
+// ═══════════════════════════════════════════════════════
+const branches = ['ภาษีเจริญ','บางแค','ปิ่นเกล้า','รัชดา','ลาดพร้าว','บางนา'];
+const officers = [
+  {name:'นภาพร วงศ์สุวรรณ',branch:'ภาษีเจริญ'},
+  {name:'วิภาวี ใจดี',branch:'ภาษีเจริญ'},
+  {name:'อนุชา ทองดี',branch:'บางแค'},
+  {name:'สุภาพร แก้วมณี',branch:'ปิ่นเกล้า'},
+  {name:'กิตติพงศ์ ชัยมงคล',branch:'รัชดา'},
+  {name:'มณีรัตน์ สุขสม',branch:'ลาดพร้าว'},
+  {name:'ธนกร รักชาติ',branch:'บางนา'},
+  {name:'ลลิตา บุญมา',branch:'บางแค'},
+  {name:'ณัฐวุฒิ พงศ์ไทย',branch:'รัชดา'},
+];
+const statuses = ['รับคำขอ','ตรวจสอบเอกสารเบื้องต้น','ตรวจสอบเอกสาร','รอเอกสารเพิ่มเติม','นำเสนอผลิตภัณฑ์','พิจารณาสินเชื่อ','แจ้งผล'];
+const srcBanks = ['KTB กรุงไทย','BBL กรุงเทพ','KBANK กสิกรไทย','SCB ไทยพาณิชย์','BAY กรุงศรี','TTB ทหารไทย'];
+const pendingParty = ['STAFF','CUSTOMER','SYSTEM'];
+const delayReasons = ['ไม่มี activity หลังลูกค้าอัปโหลดเอกสาร','รอการ assign งาน','เอกสารไม่ครบ','ตรวจสอบนานเกินไป','ส่งต่องานล่าช้า','รอลูกค้าตอบรับผลิตภัณฑ์'];
+const custNames = ['สมศักดิ์ ใจดี','วิภาวี รักชาติ','ประเสริฐ ทองดี','มณีรัตน์ สุขสม','อนุชา แก้วมณี','กัญญา ชัยมงคล','พิทักษ์ บุญมา','สุนิตา วงศ์ไทย','ธนกร ศรีสวัสดิ์','รัตนา ดีงาม','วิชัย เจริญสุข','ศิริพร โชคดี','ชาญชัย พงศ์ไทย','นงลักษณ์ ภูมิใจ','อภิชาติ สว่างแจ้ง','สมหญิง คงเจริญ','ณัฐพล รุ่งเรือง','วรพล สุขเกษม','ปิยะมาศ ดาวเรือง','ทศพล หาญกล้า','นวลจันทร์ พิมพ์ดี','สมบูรณ์ ศักดิ์ดี','วาสนา เพ็ชรรัตน์','ณัฐวุฒิ ทรงศักดิ์','ลลิตา นามสกุล'];
+
+let mockCases = [];
+let currentTab = 'all';
+let sortField = 'days';
+let sortDir = -1;
+
+function rand(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+function randInt(a,b){ return Math.floor(Math.random()*(b-a+1))+a; }
+function daysAgo(n){ const d=new Date(2026,2,24); d.setDate(d.getDate()-n); return d.toLocaleDateString('th-TH',{day:'2-digit',month:'short'}); }
+function dateStr(n){ const d=new Date(2026,2,24); d.setDate(d.getDate()+n); return d.toLocaleDateString('th-TH',{day:'2-digit',month:'short'}); }
+
+function generateCases(){
+  const arr=[];
+  for(let i=1;i<=94;i++){
+    const off = rand(officers);
+    const days = randInt(0,14);
+    const st = rand(statuses);
+    const isSlaOver = days > 7;
+    const isSlaClose = days >= 5 && days <= 7;
+    const pp = rand(pendingParty);
+    const docPct = randInt(40,100);
+    arr.push({
+      id:`GHB-RF-2026-${String(i).padStart(4,'0')}`,
+      name: rand(custNames),
+      branch: off.branch,
+      officer: off.name,
+      bank: rand(srcBanks),
+      app_date: daysAgo(days+randInt(0,5)),
+      status: st,
+      sla_due: dateStr(isSlaOver?-randInt(1,3):randInt(1,3)),
+      last_activity: daysAgo(pp==='STAFF'?randInt(1,5):randInt(0,2)),
+      pending: pp,
+      delay: rand(delayReasons),
+      days: days,
+      is_over_sla: isSlaOver,
+      is_near_sla: isSlaClose,
+      no_move: days>3 && pp==='STAFF',
+      doc_pct: docPct,
+      loan: randInt(1000,6000)*1000,
+      balance: randInt(800,5500)*1000,
+      type: rand(['ลดดอกเบี้ย','ลดค่างวด','ขอวงเงินเพิ่ม'])
+    });
+  }
+  // force some specific insights
+  arr[0].officer='นภาพร วงศ์สุวรรณ'; arr[0].branch='ภาษีเจริญ'; arr[0].is_over_sla=true; arr[0].days=9;
+  arr[1].officer='นภาพร วงศ์สุวรรณ'; arr[1].branch='ภาษีเจริญ'; arr[1].is_over_sla=true; arr[1].days=11;
+  arr[2].officer='นภาพร วงศ์สุวรรณ'; arr[2].branch='ภาษีเจริญ'; arr[2].is_near_sla=true; arr[2].days=6;
+  return arr;
+}
+
+mockCases = generateCases();
+
+// ═══════════════════════════════════════════════════════
+//  CHARTS
+// ═══════════════════════════════════════════════════════
+const ORANGE_PALETTE=['#c24b00','#e05c00','#f97316','#fb923c','#fdba74','#ffedd5'];
+const STATUS_COLORS={'รับคำขอ':'#7c3aed','ตรวจสอบเอกสารเบื้องต้น':'#2563eb','ตรวจสอบเอกสาร':'#c24b00','รอเอกสารเพิ่มเติม':'#d97706','นำเสนอผลิตภัณฑ์':'#16a34a','พิจารณาสินเชื่อ':'#9333ea','แจ้งผล':'#0891b2'};
+
+function initCharts(){
+  // Status donut
+  const statusCount={};
+  mockCases.forEach(c=>{ statusCount[c.status]=(statusCount[c.status]||0)+1; });
+  const ctx1=document.getElementById('chartStatus').getContext('2d');
+  new Chart(ctx1,{type:'doughnut',data:{labels:Object.keys(statusCount),datasets:[{data:Object.values(statusCount),backgroundColor:Object.keys(statusCount).map(k=>STATUS_COLORS[k]||'#999'),borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,plugins:{legend:{position:'bottom',labels:{font:{family:'Sarabun'},boxWidth:10,padding:8,color:'#3d5560'}}},cutout:'65%'}});
+
+  // Party bar
+  const partyCount={STAFF:0,CUSTOMER:0,SYSTEM:0};
+  mockCases.forEach(c=>{partyCount[c.pending]++;});
+  const ctx2=document.getElementById('chartParty').getContext('2d');
+  new Chart(ctx2,{type:'bar',data:{labels:['เจ้าหน้าที่','ลูกค้า','ระบบ'],datasets:[{data:[partyCount.STAFF,partyCount.CUSTOMER,partyCount.SYSTEM],backgroundColor:['#dc2626','#d97706','#2563eb'],borderRadius:8,barThickness:32}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:'#f1f4f5'},ticks:{font:{family:'Sarabun'},color:'#7a9099'}},x:{grid:{display:false},ticks:{font:{family:'Sarabun'},color:'#7a9099'}}}}});
+
+  // Branch bar
+  const branchCount={};
+  mockCases.forEach(c=>{branchCount[c.branch]=(branchCount[c.branch]||0)+1;});
+  const ctx3=document.getElementById('chartBranch').getContext('2d');
+  new Chart(ctx3,{type:'bar',data:{labels:Object.keys(branchCount),datasets:[{data:Object.values(branchCount),backgroundColor:ORANGE_PALETTE,borderRadius:8,barThickness:22}]},options:{responsive:true,indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,grid:{color:'#f1f4f5'},ticks:{font:{family:'Sarabun'},color:'#7a9099'}},y:{grid:{display:false},ticks:{font:{family:'Sarabun',size:11},color:'#3d5560'}}}}});
+
+  // Trend line
+  const days7=['18 มี.ค','19 มี.ค','20 มี.ค','21 มี.ค','22 มี.ค','23 มี.ค','24 มี.ค'];
+  const newIn=[6,9,5,8,11,7,8];
+  const closed=[4,7,8,6,9,10,6];
+  const ctx4=document.getElementById('chartTrend').getContext('2d');
+  new Chart(ctx4,{type:'line',data:{labels:days7,datasets:[{label:'คำขอใหม่',data:newIn,borderColor:'#c24b00',backgroundColor:'rgba(194,75,0,.1)',fill:true,tension:.4,borderWidth:2,pointRadius:4,pointBackgroundColor:'#c24b00'},{label:'ปิดงาน',data:closed,borderColor:'#16a34a',backgroundColor:'rgba(22,163,74,.08)',fill:true,tension:.4,borderWidth:2,pointRadius:4,pointBackgroundColor:'#16a34a'}]},options:{responsive:true,plugins:{legend:{position:'bottom',labels:{font:{family:'Sarabun'},boxWidth:10,padding:8,color:'#3d5560'}}},scales:{y:{beginAtZero:true,grid:{color:'#f1f4f5'},ticks:{font:{family:'Sarabun'},color:'#7a9099'}},x:{grid:{display:false},ticks:{font:{family:'Sarabun',size:11},color:'#7a9099'}}}}});
+
+  // Doc completion
+  const ctx5=document.getElementById('chartDoc').getContext('2d');
+  new Chart(ctx5,{type:'doughnut',data:{labels:['100%','75–99%','50–74%','<50%'],datasets:[{data:[22,35,24,13],backgroundColor:['#16a34a','#22c55e','#f97316','#dc2626'],borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,plugins:{legend:{position:'bottom',labels:{font:{family:'Sarabun'},boxWidth:10,padding:8,color:'#3d5560'}}},cutout:'60%'}});
+}
+
+// ═══════════════════════════════════════════════════════
+//  SLA STEPS
+// ═══════════════════════════════════════════════════════
+function renderSlaSteps(){
+  const steps=[
+    {name:'รับคำขอ',avg:0.3,target:0.5,count:8,color:'#16a34a'},
+    {name:'ตรวจสอบเอกสารเบื้องต้น',avg:0.8,target:1,count:12,color:'#22c55e'},
+    {name:'ตรวจสอบเอกสาร',avg:2.8,target:1.5,count:26,color:'#dc2626'},
+    {name:'รอเอกสารเพิ่มเติม',avg:3.2,target:3,count:18,color:'#f97316'},
+    {name:'นำเสนอผลิตภัณฑ์',avg:0.9,target:1,count:11,color:'#22c55e'},
+    {name:'พิจารณาสินเชื่อ',avg:1.8,target:2,count:14,color:'#16a34a'},
+    {name:'แจ้งผล',avg:0.5,target:0.5,count:5,color:'#16a34a'},
+  ];
+  const el=document.getElementById('sla-step-rows');
+  el.innerHTML=steps.map(s=>{
+    const pct=Math.min(100,(s.avg/5)*100);
+    const color=s.avg>s.target?'#dc2626':s.avg>s.target*0.8?'#d97706':'#16a34a';
+    return `<div class="sla-step-row">
+      <span class="sla-step-name" style="font-size:12px">${s.name}</span>
+      <div class="sla-bar-wrap"><div class="sla-bar-fill" style="width:${pct}%;background:${color}"></div></div>
+      <span class="sla-days" style="color:${color}">${s.avg}d</span>
+      <span class="sla-count">${s.count} เคส</span>
+    </div>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════════════════
+//  DELAY REASONS
+// ═══════════════════════════════════════════════════════
+function renderDelayList(){
+  const reasons=[
+    {name:'ไม่มี activity หลังลูกค้าอัปโหลดเอกสาร',count:28,color:'#dc2626'},
+    {name:'รอการ assign งาน',count:12,color:'#f97316'},
+    {name:'เอกสารไม่ครบ',count:18,color:'#d97706'},
+    {name:'ตรวจสอบนานเกินไป',count:16,color:'#7c3aed'},
+    {name:'ส่งต่องานล่าช้า',count:8,color:'#2563eb'},
+    {name:'รอลูกค้าตอบรับผลิตภัณฑ์',count:11,color:'#0891b2'},
+  ];
+  const total=reasons.reduce((a,b)=>a+b.count,0);
+  document.getElementById('delay-list').innerHTML=reasons.map(r=>`
+    <div class="delay-item">
+      <div class="delay-dot" style="background:${r.color}"></div>
+      <span class="delay-name">${r.name}</span>
+      <span class="delay-count" style="color:${r.color}">${r.count}</span>
+      <span class="delay-pct">${Math.round(r.count/total*100)}%</span>
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════════════════
+//  OFFICER CARDS
+// ═══════════════════════════════════════════════════════
+function renderOfficerGrid(){
+  const offStats={};
+  officers.forEach(o=>{offStats[o.name]={name:o.name,branch:o.branch,total:0,active:0,overdue:0,no_move:0,total_days:0};});
+  mockCases.forEach(c=>{
+    if(offStats[c.officer]){
+      const o=offStats[c.officer];
+      o.total++; if(!c.is_over_sla)o.active++;
+      if(c.is_over_sla)o.overdue++;
+      if(c.no_move)o.no_move++;
+      o.total_days+=c.days;
+    }
+  });
+  const html=Object.values(offStats).sort((a,b)=>b.total-a.total).map(o=>{
+    const avg=o.total?Math.round(o.total_days/o.total*10)/10:0;
+    const cls=o.overdue>=3?'danger':o.overdue>=1?'warn':'';
+    const badge=o.overdue>=3?'<span class="perf-badge perf-bad">⚠️ ต้องปรับปรุง</span>':
+                o.overdue>=1?'<span class="perf-badge perf-warn">⚡ ระวัง</span>':
+                '<span class="perf-badge perf-good">✓ ดี</span>';
+    const initials=o.name.split(' ')[0].substring(0,2);
+    return `<div class="officer-card ${cls}">
+      <div class="officer-header">
+        <div class="officer-avatar">${initials}</div>
+        <div><div class="officer-name">${o.name}</div><div class="officer-branch">${o.branch}</div></div>
+        ${badge}
+      </div>
+      <div class="officer-stats">
+        <div class="off-stat"><div class="off-stat-num">${o.total}</div><div class="off-stat-lbl">ทั้งหมด</div></div>
+        <div class="off-stat"><div class="off-stat-num" style="color:#2563eb">${o.active}</div><div class="off-stat-lbl">Active</div></div>
+        <div class="off-stat"><div class="off-stat-num" style="color:#dc2626">${o.overdue}</div><div class="off-stat-lbl">Overdue</div></div>
+        <div class="off-stat"><div class="off-stat-num" style="color:#d97706">${avg}d</div><div class="off-stat-lbl">Avg TAT</div></div>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('officer-grid').innerHTML=html;
+}
+
+// ═══════════════════════════════════════════════════════
+//  BRANCH TABLE
+// ═══════════════════════════════════════════════════════
+function renderBranchTable(){
+  const branchStats={};
+  branches.forEach(b=>{branchStats[b]={name:b,total:0,over_sla:0,done:0,total_days:0};});
+  mockCases.forEach(c=>{
+    if(branchStats[c.branch]){
+      const b=branchStats[c.branch];
+      b.total++; if(c.is_over_sla)b.over_sla++;
+      if(c.status==='แจ้งผล')b.done++;
+      b.total_days+=c.days;
+    }
+  });
+  document.getElementById('branch-rows').innerHTML=Object.values(branchStats).sort((a,b)=>b.total-a.total).map(b=>{
+    const cr=b.total?Math.round(b.done/b.total*100):0;
+    const avg=b.total?Math.round(b.total_days/b.total*10)/10:0;
+    const backlog=b.total-b.done;
+    const warn=b.over_sla>=3||avg>6;
+    const tatPct=Math.min(100,(avg/8)*100);
+    const tatColor=avg>6?'#dc2626':avg>4?'#d97706':'#16a34a';
+    return `<div class="branch-row">
+      <div class="branch-name">${warn?'<div class="warn-dot"></div>':''} ${b.name}</div>
+      <div style="font-weight:700;font-family:'Prompt',sans-serif">${b.total}</div>
+      <div style="font-weight:700;color:${b.over_sla>0?'#dc2626':'#16a34a'}">${b.over_sla}</div>
+      <div>
+        <div style="font-size:12px;font-weight:700;color:${cr>=70?'#16a34a':'#d97706'}">${cr}%</div>
+        <div class="tat-bar"><div class="tat-fill" style="width:${cr}%;background:${cr>=70?'#16a34a':'#d97706'}"></div></div>
+      </div>
+      <div>
+        <div style="font-size:12px;font-weight:700;color:${tatColor}">${avg} วัน</div>
+        <div class="tat-bar"><div class="tat-fill" style="width:${tatPct}%;background:${tatColor}"></div></div>
+      </div>
+      <div style="font-weight:700;font-family:'Prompt',sans-serif;color:#d97706">${backlog}</div>
+      <div>${warn?'<span style="font-size:18px" title="สัญญาณเตือน">🔴</span>':'<span style="font-size:18px">🟢</span>'}</div>
+    </div>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════════════════
+//  AGING TABLE
+// ═══════════════════════════════════════════════════════
+const STATUS_PILL_CLASS={'รับคำขอ':'sp-new','ตรวจสอบเอกสารเบื้องต้น':'sp-review','ตรวจสอบเอกสาร':'sp-review','รอเอกสารเพิ่มเติม':'sp-doc','นำเสนอผลิตภัณฑ์':'sp-present','พิจารณาสินเชื่อ':'sp-consider','แจ้งผล':'sp-done'};
+
+function renderAgingTable(cases){
+  const body=document.getElementById('aging-body');
+  body.innerHTML=cases.slice(0,30).map(c=>{
+    const rowCls=c.is_over_sla?'row-red':c.is_near_sla?'row-orange':c.no_move?'row-yellow':c.pending==='CUSTOMER'?'row-gray':'';
+    const daysCls=c.is_over_sla?'days-red':c.is_near_sla?'days-orange':c.days>2?'days-yellow':'days-green';
+    const ppCls=c.pending==='STAFF'?'pp-staff':c.pending==='CUSTOMER'?'pp-cust':'pp-sys';
+    const ppLabel=c.pending==='STAFF'?'เจ้าหน้าที่':c.pending==='CUSTOMER'?'ลูกค้า':'ระบบ';
+    const prio=c.is_over_sla?1:c.is_near_sla?2:c.no_move?3:4;
+    const prioLabel=prio===1?'🔴':prio===2?'🟠':prio===3?'🟡':'🟢';
+    const stPill=STATUS_PILL_CLASS[c.status]||'sp-review';
+    return `<tr class="${rowCls}" onclick="openDrawer('${c.id}')">
+      <td><span class="case-id">${c.id}</span></td>
+      <td><div class="cust-name">${c.name}</div><div style="font-size:11px;color:var(--gray-500)">${c.bank}</div></td>
+      <td style="font-size:12px">${c.branch}</td>
+      <td style="font-size:12px">${c.officer.split(' ')[0]}<br><span style="font-size:10px;color:var(--gray-500)">${c.officer.split(' ').slice(1).join(' ')}</span></td>
+      <td><span class="status-pill ${stPill}">${c.status}</span></td>
+      <td><span class="party-pill ${ppCls}">${ppLabel}</span></td>
+      <td><span class="days-chip ${daysCls}">${c.days} วัน</span></td>
+      <td style="font-size:12px;color:var(--gray-500)">${c.last_activity}</td>
+      <td style="font-size:12px;color:${c.is_over_sla?'#dc2626':c.is_near_sla?'#d97706':'var(--gray-700)'};font-weight:600">${c.sla_due}</td>
+      <td style="font-size:11px;color:var(--gray-600);max-width:160px">${c.delay}</td>
+      <td><div class="prio-badge prio-${prio}">${prioLabel}</div></td>
+    </tr>`;
+  }).join('');
+  document.getElementById('table-count').textContent=`แสดง ${Math.min(30,cases.length)} จาก ${cases.length} รายการ`;
+}
+
+// ═══════════════════════════════════════════════════════
+//  FILTERS & TABS
+// ═══════════════════════════════════════════════════════
+function filterTable(){
+  const search=(document.getElementById('f-search')||document.getElementById('aging-search')).value.toLowerCase();
+  const branch=document.getElementById('f-branch').value;
+  const officer=document.getElementById('f-officer').value;
+  const status=document.getElementById('f-status').value;
+  const party=document.getElementById('f-party').value;
+  const sla=document.getElementById('f-sla').value;
+
+  let filtered=mockCases.filter(c=>{
+    if(currentTab==='over'&&!c.is_over_sla) return false;
+    if(currentTab==='near'&&!c.is_near_sla) return false;
+    if(currentTab==='no_move'&&!c.no_move) return false;
+    if(branch&&c.branch!==branch) return false;
+    if(officer&&c.officer!==officer) return false;
+    if(status&&c.status!==status) return false;
+    if(party&&c.pending!==party) return false;
+    if(sla==='เกิน SLA'&&!c.is_over_sla) return false;
+    if(sla==='ใกล้เกิน SLA'&&!c.is_near_sla) return false;
+    if(sla==='ปกติ'&&(c.is_over_sla||c.is_near_sla)) return false;
+    if(search&&!c.id.toLowerCase().includes(search)&&!c.name.toLowerCase().includes(search)) return false;
+    return true;
+  });
+
+  filtered.sort((a,b)=>sortDir*(b[sortField]||0 - a[sortField]||0));
+  renderAgingTable(filtered);
+  document.getElementById('filter-count').textContent=`แสดง ${filtered.length} เคส`;
+}
+
+function clearFilters(){
+  ['f-branch','f-officer','f-status','f-party','f-sla'].forEach(id=>{document.getElementById(id).value='';});
+  document.getElementById('f-search').value='';
+  filterTable();
+}
+
+function setTab(tab,btn){
+  currentTab=tab;
+  document.querySelectorAll('.tab-pill').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  filterTable();
+}
+
+function sortTable(field){
+  if(sortField===field) sortDir*=-1; else{sortField=field;sortDir=-1;}
+  filterTable();
+}
+
+// ═══════════════════════════════════════════════════════
+//  DOC SECTION
+// ═══════════════════════════════════════════════════════
+function renderDocSection(){
+  const missing=[
+    {name:'เอกสารสรุปยอดปิดบัญชีจากธนาคารเดิม',count:28},
+    {name:'สำเนาสัญญาเงินกู้เดิม',count:21},
+    {name:'Statement สินเชื่อ / ยอดหนี้คงเหลือ',count:18},
+    {name:'หนังสือรับรองการทำงาน / สลิปเงินเดือน',count:12},
+    {name:'รายการเดินบัญชีย้อนหลัง 6 เดือน',count:9},
+  ];
+  document.getElementById('doc-missing-list').innerHTML=missing.map((d,i)=>`
+    <div class="doc-missing-row">
+      <div class="doc-missing-rank">${i+1}</div>
+      <span class="doc-missing-name">${d.name}</span>
+      <span class="doc-missing-count">${d.count}</span>
+    </div>`).join('');
+
+  document.getElementById('doc-stats').innerHTML=[
+    {label:'เคสที่รอเอกสารเพิ่มเติม',val:'18 เคส',color:'#d97706'},
+    {label:'ลูกค้าอัปโหลดแล้ว แต่ Staff ยังไม่ review',val:'7 เคส',color:'#dc2626'},
+    {label:'เคสที่เอกสารครบ 100%',val:'22 เคส',color:'#16a34a'},
+    {label:'เคสเอกสารต่ำกว่า 50%',val:'13 เคส',color:'#dc2626'},
+    {label:'เวลาเฉลี่ย review เอกสาร',val:'1.2 วัน',color:'#c24b00'},
+  ].map(s=>`<div class="doc-stat-row">
+    <span class="doc-stat-label">${s.label}</span>
+    <span class="doc-stat-value" style="color:${s.color}">${s.val}</span>
+  </div>`).join('');
+}
+
+// ═══════════════════════════════════════════════════════
+//  NOTIFICATIONS
+// ═══════════════════════════════════════════════════════
+function renderNotifs(){
+  const notifs=[
+    {icon:'🔴',title:'7 เคสเกิน SLA ขั้นตรวจสอบเอกสาร',time:'8 นาทีที่แล้ว',urgent:true},
+    {icon:'⏱',title:'12 เคสไม่มี movement เกิน 24 ชั่วโมง',time:'15 นาทีที่แล้ว',urgent:true},
+    {icon:'📌',title:'5 เคสยังไม่ได้ assign ให้เจ้าหน้าที่',time:'1 ชั่วโมงที่แล้ว',urgent:false},
+    {icon:'👤',title:'นภาพร วงศ์สุวรรณ มีคิวงาน 18 เคส เกิน threshold',time:'2 ชั่วโมงที่แล้ว',urgent:false},
+    {icon:'🏦',title:'สาขาภาษีเจริญ avg TAT 7.2 วัน เกินเป้า',time:'3 ชั่วโมงที่แล้ว',urgent:false},
+    {icon:'📁',title:'ลูกค้า 7 รายอัปโหลดเอกสารแล้ว รอ Staff review',time:'4 ชั่วโมงที่แล้ว',urgent:false},
+  ];
+  document.getElementById('notif-list').innerHTML=notifs.map(n=>`
+    <div style="padding:14px 16px;border-bottom:1px solid var(--gray-200);display:flex;gap:10px;align-items:flex-start;background:${n.urgent?'#fff5f5':'white'};cursor:pointer" onmouseenter="this.style.background='${n.urgent?'#fee2e2':'var(--gray-50)'}'">
+      <span style="font-size:18px;flex-shrink:0">${n.icon}</span>
+      <div style="flex:1">
+        <div style="font-size:13px;font-weight:600;color:var(--gray-900)">${n.title}</div>
+        <div style="font-size:11px;color:var(--gray-500);margin-top:2px">${n.time}</div>
+      </div>
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════════════════
+//  CASE DRAWER
+// ═══════════════════════════════════════════════════════
+function openDrawer(caseId){
+  const c=mockCases.find(x=>x.id===caseId);
+  if(!c) return;
+  document.getElementById('drawer-case-id').textContent=c.id;
+
+  const slaClass=c.is_over_sla?'':'warn';
+  const slaText=c.is_over_sla?`เกิน SLA แล้ว ${c.days-7} วัน`:`เหลือเวลา ${7-c.days} วัน`;
+  const slaIcon=c.is_over_sla?'🔴':c.is_near_sla?'⚠️':'✅';
+
+  const steps=[
+    {name:'รับคำขอ',done:true,date:'15 มี.ค.'},
+    {name:'ตรวจสอบเอกสารเบื้องต้น',done:true,date:'16 มี.ค.'},
+    {name:'ตรวจสอบเอกสาร',done:c.days>3,active:c.status==='ตรวจสอบเอกสาร',date:c.days>3?'17 มี.ค.':''},
+    {name:'รอเอกสารเพิ่มเติม',done:false,active:c.status==='รอเอกสารเพิ่มเติม',date:''},
+    {name:'นำเสนอผลิตภัณฑ์',done:false,active:c.status==='นำเสนอผลิตภัณฑ์',date:''},
+    {name:'พิจารณาสินเชื่อ',done:false,active:false,date:''},
+    {name:'แจ้งผลการพิจารณา',done:false,active:false,date:''},
+  ];
+
+  const rec=c.is_over_sla?[
+    {icon:'🚨',text:'ควร reassign เคสนี้ทันที หากเจ้าหน้าที่ไม่ตอบสนองภายใน 2 ชั่วโมง'},
+    {icon:'📞',text:'ติดต่อเจ้าหน้าที่ที่รับผิดชอบและร้องขอสาเหตุที่ล่าช้า'},
+  ]:c.is_near_sla?[
+    {icon:'⚡',text:'ควรเร่งตรวจเอกสารภายใน 4 ชั่วโมง เพื่อป้องกัน SLA breach'},
+    {icon:'📱',text:'แจ้งเตือนเจ้าหน้าที่ที่รับผิดชอบทันที'},
+  ]:c.pending==='CUSTOMER'?[
+    {icon:'📱',text:'รอลูกค้าอัปโหลดเอกสารเพิ่มเติม — ส่ง reminder ถ้าไม่มีการตอบสนองใน 24 ชั่วโมง'},
+  ]:[
+    {icon:'✅',text:'เคสอยู่ในระดับปกติ ติดตามตามกระบวนการ'},
+  ];
+
+  document.getElementById('drawer-body').innerHTML=`
+    <div class="sla-countdown ${slaClass}">
+      <span style="font-size:24px">${slaIcon}</span>
+      <div>
+        <div style="font-size:11px;opacity:.8;margin-bottom:2px">SLA Status</div>
+        <div class="sla-cdown-num">${slaText}</div>
+      </div>
+      <div style="margin-left:auto;text-align:right">
+        <div style="font-size:11px;opacity:.8">กำหนด</div>
+        <div style="font-weight:700">${c.sla_due}</div>
+      </div>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-item"><div class="info-item-label">ชื่อลูกค้า</div><div class="info-item-value">${c.name}</div></div>
+      <div class="info-item"><div class="info-item-label">สาขา</div><div class="info-item-value">${c.branch}</div></div>
+      <div class="info-item"><div class="info-item-label">เจ้าหน้าที่</div><div class="info-item-value">${c.officer}</div></div>
+      <div class="info-item"><div class="info-item-label">ธนาคารเดิม</div><div class="info-item-value">${c.bank}</div></div>
+      <div class="info-item"><div class="info-item-label">วงเงินรีไฟแนนซ์</div><div class="info-item-value">${(c.loan/1000).toLocaleString()}K บาท</div></div>
+      <div class="info-item"><div class="info-item-label">ผู้ที่กำลังรอ</div><div class="info-item-value">${c.pending==='STAFF'?'เจ้าหน้าที่':c.pending==='CUSTOMER'?'ลูกค้า':'ระบบ'}</div></div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-wrap-label"><span>ความครบถ้วนเอกสาร</span><span>${c.doc_pct}%</span></div>
+      <div class="prog-bar"><div class="${c.doc_pct>=80?'prog-fill-green':'prog-fill-orange'}" style="width:${c.doc_pct}%"></div></div>
+    </div>
+
+    <div style="font-size:13px;font-weight:700;color:var(--gray-700);margin-bottom:10px">📋 Timeline ขั้นตอน</div>
+    <div class="timeline-mini">
+      ${steps.map((s,i)=>`<div class="tl-item ${s.done?'done':''}">
+        <div class="tl-dot ${s.done?'done':s.active?'active':'pending'}">${s.done?'✓':s.active?'⏳':i+1}</div>
+        ${i<steps.length-1?'<div class="tl-line"></div>':''}
+        <div class="tl-content">
+          <div class="tl-step ${s.active?'active':''}">${s.name}</div>
+          ${s.date?`<div class="tl-date">${s.date}</div>`:''}
+          ${s.active?`<div class="tl-note">${c.delay}</div>`:''}
+        </div>
+      </div>`).join('')}
+    </div>
+
+    <div class="recommendation-box">
+      <div class="rec-title">💡 คำแนะนำสำหรับผู้จัดการ</div>
+      ${rec.map(r=>`<div class="rec-item"><span class="rec-icon">${r.icon}</span><span>${r.text}</span></div>`).join('')}
+    </div>
+  `;
+  document.getElementById('drawer-backdrop').classList.add('open');
+}
+
+function closeDrawer(e){
+  if(e&&e.target!==document.getElementById('drawer-backdrop')) return;
+  document.getElementById('drawer-backdrop').classList.remove('open');
+}
+
+// ═══════════════════════════════════════════════════════
+//  REFRESH MOCK
+// ═══════════════════════════════════════════════════════
+function refreshData(){
+  const btn=event.target;
+  btn.textContent='⏳ กำลังโหลด...';
+  btn.disabled=true;
+  setTimeout(()=>{
+    mockCases=generateCases();
+    renderAgingTable(mockCases);
+    renderOfficerGrid();
+    renderBranchTable();
+    btn.textContent='🔄 รีเฟรช';
+    btn.disabled=false;
+  },800);
+}
+
+// ═══════════════════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded',()=>{
+  initCharts();
+  renderSlaSteps();
+  renderDelayList();
+  renderOfficerGrid();
+  renderBranchTable();
+  renderAgingTable(mockCases);
+  renderDocSection();
+  renderNotifs();
+});
+</script>
+</body>
+</html>
