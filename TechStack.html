@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GHB Smart Fast Track — System Architecture & Tech Stack</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&family=Prompt:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --o900:#7c2d00;--o800:#9a3900;--o700:#c24b00;--o600:#e05c00;--o500:#f97316;
+  --o400:#fb923c;--o300:#fdba74;--o100:#ffedd5;--o50:#fff7ed;
+  --gold:#c9a227;--gold-light:#f0d060;
+  --white:#fff;--gray-50:#f8fafb;--gray-100:#f1f4f5;--gray-200:#e4eaec;
+  --gray-300:#cbd5d8;--gray-500:#7a9099;--gray-700:#3d5560;--gray-900:#1a2e35;
+  --success:#16a34a;--warning:#d97706;--error:#dc2626;
+  --blue:#2563eb;--purple:#7c3aed;--cyan:#0891b2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Sarabun',sans-serif;background:#0f1923;color:#e2e8f0;font-size:15px;line-height:1.7}
+.container{max-width:1200px;margin:0 auto;padding:40px 24px}
+
+/* HERO */
+.hero{text-align:center;padding:48px 0 40px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:48px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(249,115,22,.15);border:1px solid rgba(249,115,22,.3);color:var(--o400);padding:6px 16px;border-radius:30px;font-size:13px;font-weight:700;margin-bottom:20px}
+.hero-title{font-family:'Prompt',sans-serif;font-size:36px;font-weight:800;color:white;line-height:1.2;margin-bottom:12px}
+.hero-title span{background:linear-gradient(135deg,var(--o500),var(--gold-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:16px;color:#94a3b8;max-width:600px;margin:0 auto 28px}
+.hero-meta{display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+.meta-chip{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:8px 16px;font-size:13px;font-weight:600;color:#cbd5e1}
+.meta-chip span{color:var(--o400)}
+
+/* SECTION */
+.section{margin-bottom:56px}
+.section-header{margin-bottom:24px}
+.section-label{font-size:11px;font-weight:700;color:var(--o500);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:6px}
+.section-title{font-family:'Prompt',sans-serif;font-size:24px;font-weight:700;color:white;margin-bottom:8px}
+.section-desc{font-size:14px;color:#94a3b8}
+
+/* ARCH DIAGRAM */
+.arch-layers{display:flex;flex-direction:column;gap:3px;margin-bottom:32px}
+.arch-layer{border-radius:12px;padding:16px 20px;display:flex;align-items:center;gap:16px;position:relative;overflow:hidden}
+.arch-layer::before{content:'';position:absolute;left:0;top:0;width:4px;height:100%;border-radius:4px 0 0 4px}
+.layer-frontend::before{background:linear-gradient(180deg,#3b82f6,#60a5fa)}
+.layer-api::before{background:linear-gradient(180deg,var(--o600),var(--o400))}
+.layer-services::before{background:linear-gradient(180deg,var(--gold),var(--gold-light))}
+.layer-ai::before{background:linear-gradient(180deg,#7c3aed,#a78bfa)}
+.layer-data::before{background:linear-gradient(180deg,#16a34a,#22c55e)}
+.layer-infra::before{background:linear-gradient(180deg,#0891b2,#06b6d4)}
+.layer-external::before{background:linear-gradient(180deg,#dc2626,#f87171)}
+.layer-frontend{background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.25)}
+.layer-api{background:rgba(194,75,0,.12);border:1px solid rgba(249,115,22,.25)}
+.layer-services{background:rgba(201,162,39,.1);border:1px solid rgba(201,162,39,.25)}
+.layer-ai{background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.25)}
+.layer-data{background:rgba(22,163,74,.1);border:1px solid rgba(22,163,74,.25)}
+.layer-infra{background:rgba(8,145,178,.1);border:1px solid rgba(8,145,178,.25)}
+.layer-external{background:rgba(220,38,38,.08);border:1px solid rgba(220,38,38,.2)}
+.layer-icon{font-size:22px;flex-shrink:0}
+.layer-info{flex:1}
+.layer-name{font-family:'Prompt',sans-serif;font-size:14px;font-weight:700;color:white;margin-bottom:4px}
+.layer-desc{font-size:12px;color:#94a3b8}
+.tech-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tech-tag{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:3px 10px;font-size:11px;font-weight:700;color:#e2e8f0;font-family:'JetBrains Mono',monospace}
+.arrow-down{text-align:center;color:rgba(255,255,255,.2);font-size:20px;padding:2px 0;line-height:1}
+
+/* FEATURE MAP */
+.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+.feature-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:20px;transition:all .2s;cursor:default}
+.feature-card:hover{background:rgba(255,255,255,.07);border-color:rgba(249,115,22,.3);transform:translateY(-2px)}
+.fc-header{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
+.fc-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.fc-title{font-family:'Prompt',sans-serif;font-size:15px;font-weight:700;color:white;margin-bottom:3px}
+.fc-desc{font-size:12px;color:#64748b;line-height:1.5}
+.fc-stack{margin-top:12px}
+.fc-stack-row{display:flex;align-items:baseline;gap:8px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.fc-stack-row:last-child{border-bottom:none}
+.fc-layer-label{font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.5px;min-width:72px;flex-shrink:0}
+.fc-tech{font-family:'JetBrains Mono',monospace;font-size:11px;color:#94a3b8;flex:1}
+.fc-tech strong{color:var(--o400);font-weight:700}
+.difficulty-bar{display:flex;gap:3px;margin-top:10px}
+.diff-dot{width:8px;height:8px;border-radius:50%}
+.diff-filled{background:var(--o500)}
+.diff-empty{background:rgba(255,255,255,.1)}
+.diff-label{font-size:10px;color:#64748b;margin-left:4px}
+
+/* FLOW DIAGRAM */
+.flow-wrap{overflow-x:auto;padding-bottom:12px}
+.flow{display:flex;align-items:center;gap:0;min-width:900px}
+.flow-step{flex:1;min-width:100px}
+.flow-box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px 10px;text-align:center;transition:all .2s}
+.flow-box:hover{background:rgba(249,115,22,.12);border-color:rgba(249,115,22,.3)}
+.flow-box-num{font-family:'Prompt',sans-serif;font-size:11px;font-weight:800;color:var(--o500);margin-bottom:4px}
+.flow-box-name{font-size:12px;font-weight:600;color:white;margin-bottom:6px;line-height:1.3}
+.flow-box-tech{font-size:10px;color:#64748b;font-family:'JetBrains Mono',monospace;line-height:1.4}
+.flow-box-tech strong{color:var(--o400)}
+.flow-box-sla{margin-top:6px;font-size:10px;background:rgba(249,115,22,.15);border-radius:6px;padding:2px 6px;display:inline-block;color:var(--o300)}
+.flow-arrow{color:rgba(255,255,255,.2);font-size:18px;padding:0 4px;flex-shrink:0}
+.flow-step.highlight .flow-box{background:rgba(194,75,0,.2);border-color:rgba(249,115,22,.5)}
+.flow-step.highlight .flow-box-name{color:var(--o300)}
+
+/* TECH TABLE */
+.tech-table{width:100%;border-collapse:collapse}
+.tech-table th{padding:12px 16px;text-align:left;font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.5px;background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.08)}
+.tech-table td{padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.05);font-size:13px;vertical-align:top}
+.tech-table tr:hover td{background:rgba(255,255,255,.03)}
+.tech-name{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:var(--o400)}
+.tech-version{font-size:10px;color:#64748b;font-family:'JetBrains Mono',monospace;margin-top:2px}
+.why-text{font-size:12px;color:#94a3b8;line-height:1.5}
+.use-case{font-size:11px;color:#64748b}
+.alt-text{font-family:'JetBrains Mono',monospace;font-size:11px;color:#475569}
+.tag-layer{display:inline-block;padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700;margin-right:4px}
+.tl-fe{background:rgba(59,130,246,.2);color:#93c5fd}
+.tl-be{background:rgba(249,115,22,.2);color:var(--o300)}
+.tl-ai{background:rgba(124,58,237,.2);color:#c4b5fd}
+.tl-db{background:rgba(22,163,74,.2);color:#86efac}
+.tl-infra{background:rgba(8,145,178,.2);color:#67e8f9}
+.tl-ext{background:rgba(220,38,38,.2);color:#fca5a5}
+
+/* CHECKLIST */
+.checklist{display:flex;flex-direction:column;gap:12px}
+.check-item{display:flex;gap:14px;padding:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:12px;transition:all .2s}
+.check-item:hover{background:rgba(255,255,255,.07)}
+.check-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.check-content{flex:1}
+.check-title{font-size:14px;font-weight:700;color:white;margin-bottom:4px}
+.check-desc{font-size:12px;color:#94a3b8;line-height:1.5}
+.check-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.priority-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700}
+.p-must{background:rgba(220,38,38,.2);color:#fca5a5;border:1px solid rgba(220,38,38,.3)}
+.p-should{background:rgba(249,115,22,.2);color:var(--o300);border:1px solid rgba(249,115,22,.3)}
+.p-nice{background:rgba(22,163,74,.2);color:#86efac;border:1px solid rgba(22,163,74,.3)}
+.effort-badge{background:rgba(255,255,255,.08);color:#94a3b8;padding:3px 8px;border-radius:6px;font-size:10px;font-weight:600}
+
+/* TIMELINE */
+.timeline-build{display:flex;flex-direction:column;gap:0}
+.tb-item{display:flex;gap:20px;padding-bottom:24px;position:relative}
+.tb-item:last-child{padding-bottom:0}
+.tb-left{display:flex;flex-direction:column;align-items:center;gap:0;width:48px;flex-shrink:0}
+.tb-num{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--o700),var(--o500));color:white;display:flex;align-items:center;justify-content:center;font-family:'Prompt',sans-serif;font-size:13px;font-weight:800;flex-shrink:0;z-index:1}
+.tb-line{width:2px;flex:1;background:linear-gradient(180deg,var(--o500),rgba(249,115,22,.1));min-height:24px}
+.tb-item:last-child .tb-line{display:none}
+.tb-right{flex:1;padding-top:6px}
+.tb-phase{font-size:10px;font-weight:700;color:var(--o500);text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px}
+.tb-title{font-family:'Prompt',sans-serif;font-size:16px;font-weight:700;color:white;margin-bottom:8px}
+.tb-tasks{display:flex;flex-direction:column;gap:6px}
+.tb-task{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#94a3b8}
+.tb-task::before{content:'▸';color:var(--o500);flex-shrink:0;margin-top:1px}
+.tb-task code{font-family:'JetBrains Mono',monospace;font-size:11px;background:rgba(249,115,22,.12);color:var(--o400);padding:1px 6px;border-radius:4px}
+.tb-duration{display:inline-flex;align-items:center;gap:4px;background:rgba(201,162,39,.15);border:1px solid rgba(201,162,39,.2);border-radius:6px;padding:3px 10px;font-size:11px;font-weight:700;color:var(--gold-light);margin-top:8px}
+
+/* CALL-OUT */
+.callout{border-radius:14px;padding:20px 22px;margin-bottom:20px;display:flex;gap:14px}
+.callout-warn{background:rgba(217,119,6,.1);border:1px solid rgba(217,119,6,.25)}
+.callout-info{background:rgba(37,99,235,.1);border:1px solid rgba(37,99,235,.25)}
+.callout-success{background:rgba(22,163,74,.1);border:1px solid rgba(22,163,74,.25)}
+.callout-icon{font-size:22px;flex-shrink:0}
+.callout-title{font-size:14px;font-weight:700;color:white;margin-bottom:4px}
+.callout-text{font-size:13px;color:#94a3b8;line-height:1.6}
+code{font-family:'JetBrains Mono',monospace;font-size:12px;background:rgba(255,255,255,.08);color:var(--o400);padding:2px 6px;border-radius:4px}
+
+/* FOOTER */
+.footer{text-align:center;padding:32px 0;border-top:1px solid rgba(255,255,255,.08);color:#475569;font-size:12px;margin-top:48px}
+.footer strong{color:var(--o400)}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">🏗️ System Architecture Guide</div>
+  <h1 class="hero-title">GHB Smart Fast Track<br><span>Tech Stack & System Flow</span></h1>
+  <p class="hero-sub">แผนที่เทคโนโลยีและการออกแบบระบบ — ทุก Feature ใช้อะไร ทำไม และทำยังไง</p>
+
+</div>
+
+<!-- SYSTEM LAYERS -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-label">System Architecture</div>
+    <h2 class="section-title">ภาพรวม Architecture — 7 ชั้น</h2>
+    <p class="section-desc">ทุก request ของระบบวิ่งผ่าน layer เหล่านี้ตามลำดับจากบนลงล่าง</p>
+  </div>
+
+  <div class="arch-layers">
+    <div class="arch-layer layer-frontend">
+      <div class="layer-icon">🖥️</div>
+      <div class="layer-info">
+        <div class="layer-name">Frontend Layer — หน้าลูกค้า + Dashboard ผู้บริหาร</div>
+        <div class="layer-desc">Customer Journey (สมัครรีไฟแนนซ์) + Staff Dashboard (ติดตามงาน) + Manager Dashboard</div>
+        <div class="tech-tags">
+          <span class="tech-tag">Next.js 14 (App Router)</span>
+          <span class="tech-tag">React 18</span>
+          <span class="tech-tag">TypeScript</span>
+          <span class="tech-tag">Tailwind CSS</span>
+          <span class="tech-tag">Chart.js / Recharts</span>
+      </div>
+    </div>
+    </div>
+    <div class="arrow-down">↓</div>
+
+    <div class="arch-layer layer-api">
+      <div class="layer-icon">🔌</div>
+      <div class="layer-info">
+        <div class="layer-name">API Gateway + Auth Layer</div>
+        <div class="layer-desc">จัดการ routing, rate limiting, JWT validation, ThaID OAuth callback</div>
+        <div class="tech-tags">
+          <span class="tech-tag">ASP.NET Core API (C#)</span>
+          <span class="tech-tag">JWT + Refresh Token</span>
+          <span class="tech-tag">ThaID OAuth 2.0</span>
+          <span class="tech-tag">Nginx</span>
+        </div>
+      </div>
+    </div>
+    <div class="arrow-down">↓</div>
+
+    <div class="arch-layer layer-services">
+      <div class="layer-icon">⚙️</div>
+      <div class="layer-info">
+        <div class="layer-name">Core Business Services — Microservices / Modular Monolith</div>
+        <div class="layer-desc">Application Service, SLA Engine, Workflow Engine, Notification Service, Case Management</div>
+        <div class="tech-tags">
+          <span class="tech-tag">ASP.NET Core API (C#)</span>
+          <span class="tech-tag">JWT + Refresh Token</span>
+          <span class="tech-tag">Nginx</span>
+        </div>
+        </div>
+      </div>
+    <div class="arrow-down">↓</div>
+
+    <div class="arch-layer layer-ai">
+      <div class="layer-icon">🤖</div>
+      <div class="layer-info">
+        <div class="layer-name">AI / ML Services — Document Intelligence</div>
+        <div class="layer-desc">OCR เอกสาร, ตรวจสอบความครบถ้วน, ดึงข้อมูลจากไฟล์ PDF/รูปภาพอัตโนมัติ</div>
+        <div class="tech-tags">
+          <span class="tech-tag">Typhoon OCR (On-Premise)</span>
+          <span class="tech-tag">Qwen (On-Premise)</span>
+          <span class="tech-tag">vLLM / Ollama (On-Premise)</span>
+        </div>
+      </div>
+    </div>
+    <div class="arrow-down">↓</div>
+
+    <div class="arch-layer layer-data">
+      <div class="layer-icon">🗄️</div>
+      <div class="layer-info">
+        <div class="layer-name">Data Layer</div>
+        <div class="layer-desc">เก็บข้อมูลคำขอ, เอกสาร, ประวัติสถานะ, events, และ real-time pub/sub</div>
+        <div class="tech-tags">
+          <span class="tech-tag">SQL Server</span>
+        </div>
+      </div>
+    </div>
+    <div class="arrow-down">↓</div>
+
+    <div class="arch-layer layer-infra">
+      <div class="layer-icon">☁️</div>
+      <div class="layer-info">
+        <div class="layer-name">Infrastructure — Containerized</div>
+        <div class="layer-desc">Deploy, scale, monitor</div>
+        <div class="tech-tags">
+          <span class="tech-tag">Docker + Docker Compose</span>
+          <span class="tech-tag">GitLab CI/CD</span>
+        </div>
+      </div>
+    </div>
+    <div class="arrow-down">↓</div>
+
+    <div class="arch-layer layer-external">
+      <div class="layer-icon">🔗</div>
+      <div class="layer-info">
+        <div class="layer-name">External Integrations — Third-party APIs</div>
+        <div class="layer-desc">ระบบภายนอกที่ต้องเชื่อมต่อ (บางส่วนใช้ Mock สำหรับ Hackathon)</div>
+        <div class="tech-tags">
+          <span class="tech-tag">ThaID (กรมการปกครอง)</span>
+          <span class="tech-tag">NCB Credit Bureau (mock)</span>
+          <span class="tech-tag">SMS Gateway</span>
+          <span class="tech-tag">Email (SendGrid / SES)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WORKFLOW + TECH PER STEP -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-label">Workflow Mapping</div>
+    <h2 class="section-title">แต่ละขั้นตอน — ใช้ Tech อะไร</h2>
+    <p class="section-desc">8 ขั้นตอนหลักของระบบ พร้อม Tech Stack และ SLA Target ของแต่ละ step</p>
+  </div>
+
+  <!-- <div class="callout callout-info">
+    <div class="callout-icon">💡</div>
+    <div>
+      <div class="callout-title">จุดที่ต้องระวังที่สุด</div>
+      <div class="callout-text">Step 3 "ตรวจสอบเอกสาร" เป็น bottleneck หลักในระบบนี้ — ต้องออกแบบ SLA engine และ auto-reminder ให้ดีที่สุด เพราะเป็นจุดที่เจ้าหน้าที่ทำงานช้าที่สุด (avg 2.8 วัน ทั้งที่เป้าคือ 1.5 วัน)</div>
+    </div>
+  </div> -->
+
+  <div class="flow-wrap">
+    <div class="flow">
+      
+      <div class="flow-step">
+        <div class="flow-box">
+          <div class="flow-box-num">01</div>
+          <div class="flow-box-name">ThaID Verify</div>
+          <div class="flow-box-tech"><strong>ThaID OAuth</strong><br>JWT issue</div>
+        </div>
+      </div>
+      <div class="flow-arrow">→</div>
+
+      <div class="flow-step">
+        <div class="flow-box">
+          <div class="flow-box-num">02</div>
+          <div class="flow-box-name">รับคำขอ</div>
+          <div class="flow-box-tech"><strong>Next.js</strong> form<br>ASP.NET Core API<br>SQLserver insert</div>
+        </div>
+      </div>
+      <div class="flow-arrow">→</div>
+
+      <div class="flow-step highlight">
+        <div class="flow-box">
+          <div class="flow-box-num">03</div>
+          <div class="flow-box-name">ตรวจสอบ เอกสาร</div>
+          <div class="flow-box-tech"><strong>OCR + AI</strong><br>Typhoon OCR<br>/Qwen</div>
+        </div>
+      </div>
+      <div class="flow-arrow">→</div>
+
+      <div class="flow-step">
+        <div class="flow-box">
+          <div class="flow-box-num">04</div>
+          <div class="flow-box-name">รอเอกสาร เพิ่มเติม</div>
+          <div class="flow-box-tech"><strong>Notification</strong><br>SMS<br>Customer portal</div>
+        </div>
+      </div>
+      <div class="flow-arrow">→</div>
+
+      <div class="flow-step">
+        <div class="flow-box">
+          <div class="flow-box-num">05</div>
+          <div class="flow-box-name">นำเสนอ ผลิตภัณฑ์</div>
+          <div class="flow-box-tech"><strong>Product engine</strong><br>Rule-based match<br>Customer confirm</div>
+        </div>
+      </div>
+      <div class="flow-arrow">→</div>
+
+      <div class="flow-step">
+        <div class="flow-box">
+          <div class="flow-box-num">06</div>
+          <div class="flow-box-name">พิจารณา สินเชื่อ</div>
+          <div class="flow-box-tech"><strong>Credit engine</strong><br>NCB check<br>Workflow state</div>
+        </div>
+      </div>
+      <div class="flow-arrow">→</div>
+
+      <div class="flow-step">
+        <div class="flow-box">
+          <div class="flow-box-num">07</div>
+          <div class="flow-box-name">แจ้งผล</div>
+          <div class="flow-box-tech"><strong>Notification</strong><br>SMS<br>Status update</div>
+        </div>
+      </div>
+      <div class="flow-arrow">→</div>
+
+      <div class="flow-step">
+        <div class="flow-box">
+          <div class="flow-box-num">08</div>
+          <div class="flow-box-name">สำเร็จ / ปิดเคส</div>
+          <div class="flow-box-tech"><strong>Analytics</strong><br>Dashboard update<br>Report gen</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURE → TECH MAP -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-label">Feature Mapping</div>
+    <h2 class="section-title">แต่ละ Feature ต้องใช้อะไรบ้าง</h2>
+    <p class="section-desc">Map ทุก feature สำคัญกับ tech ที่ต้องใช้จริง พร้อมระดับความยาก</p>
+  </div>
+
+  <div class="feature-grid">
+
+    <!-- ThaID -->
+    <div class="feature-card">
+      <div class="fc-header">
+        <div class="fc-icon" style="background:rgba(37,99,235,.2)">🪪</div>
+        <div>
+          <div class="fc-title">ThaID Authentication</div>
+          <div class="fc-desc">ยืนยันตัวตนก่อนสมัคร — ดึงข้อมูลจากบัตรประชาชนอัตโนมัติ</div>
+        </div>
+      </div>
+      <div class="fc-stack">
+        <div class="fc-stack-row"><span class="fc-layer-label">Frontend</span><span class="fc-tech">กด "เข้าสู่ระบบผ่าน ThaID" → redirect ไป <strong>ThaID authorize URL</strong></span></div>
+        <div class="fc-stack-row"><span class="fc-layer-label">Callback</span><span class="fc-tech">ThaID redirect กลับมา → exchange เป็น <strong>access_token</strong></span></div>
+        <div class="fc-stack-row"><span class="fc-layer-label">Session</span><span class="fc-tech">ออก <strong>JWT</strong> ของระบบ → เก็บ session ใน <strong>Redis</strong> → prefill form ด้วยข้อมูลจาก ThaID</span></div>
+      </div>
+      <div class="difficulty-bar">
+        <div class="diff-dot diff-filled"></div><div class="diff-dot diff-filled"></div><div class="diff-dot diff-filled"></div><div class="diff-dot diff-empty"></div><div class="diff-dot diff-empty"></div>
+        <span class="diff-label">ความยาก: ปานกลาง</span>
+      </div>
+    </div>
+
+    <!-- Document Upload + OCR -->
+    <div class="feature-card">
+      <div class="fc-header">
+        <div class="fc-icon" style="background:rgba(124,58,237,.2)">📄</div>
+        <div>
+          <div class="fc-title">Document Upload + OCR</div>
+          <div class="fc-desc">อัปโหลดเอกสาร → ตรวจสอบ → ดึงข้อมูลอัตโนมัติ</div>
+        </div>
+      </div>
+      <div class="fc-stack">
+        <div class="fc-stack-row"><span class="fc-layer-label">Upload</span><span class="fc-tech">Frontend → <strong>multipart/form-data</strong> → ASP.NET Core API → เก็บใน <strong>S3 / MinIO</strong></span></div>
+        <div class="fc-stack-row"><span class="fc-layer-label">Queue</span><span class="fc-tech">ASP.NET Core API ส่ง task ไป <strong>Celery</strong> → process async (ไม่บล็อก user)</span></div>
+        <div class="fc-stack-row"><span class="fc-layer-label">OCR</span><span class="fc-tech"><strong>Typhoon OCR (On-Premise)</strong> หรือ <strong>Qwen (On-Premise)</strong> → อ่านตัวเลข/ข้อความจาก PDF/ภาพ</span></div>
+      </div>
+      <div class="difficulty-bar">
+        <div class="diff-dot diff-filled"></div><div class="diff-dot diff-filled"></div><div class="diff-dot diff-filled"></div><div class="diff-dot diff-filled"></div><div class="diff-dot diff-empty"></div>
+        <span class="diff-label">ความยาก: สูง</span>
+      </div>
+    </div>
+
+    <!-- SLA Engine -->
+    <!-- <div class="feature-card">
+      <div class="fc-header">
+        <div class="fc-icon" style="background:rgba(220,38,38,.2)">⏱</div>
+        <div>
+          <div class="fc-title">SLA Engine + Auto Alert</div>
+          <div class="fc-desc">ตรวจจับ breach อัตโนมัติ แจ้งเตือนเจ้าหน้าที่และผู้บริหาร</div>
+        </div>
+      </div>
+      <div class="fc-stack">
+        <div class="fc-stack-row"><span class="fc-layer-label">Schedule</span><span class="fc-tech"><strong>APScheduler</strong> หรือ <strong>Celery Beat</strong> — รันทุก 5 นาที เช็ค SLA ทุกเคส</span></div>
+        <div class="fc-stack-row"><span class="fc-layer-label">Logic</span><span class="fc-tech">เปรียบ <strong>current_time</strong> กับ <strong>sla_deadline</strong> ตาม step → คำนวณ status: OK / Near / Breached</span></div>
+        <div class="fc-stack-row"><span class="fc-layer-label">Alert</span><span class="fc-tech">Breached → เขียนลง <strong>alerts table</strong> → push ผ่าน <strong>WebSocket / SSE</strong> → Dashboard</span></div>
+        <div class="fc-stack-row"><span class="fc-layer-label">Notify</span><span class="fc-tech">ส่ง <strong>SMS</strong> ถึงเจ้าหน้าที่ + <strong>Email</strong> หัวหน้า ทุกครั้งที่ breach</span></div>
+      </div>
+      <div class="difficulty-bar">
+        <div class="diff-dot diff-filled"></div><div class="diff-dot diff-filled"></div><div class="diff-dot diff-filled"></div><div class="diff-dot diff-empty"></div><div class="diff-dot diff-empty"></div>
+        <span class="diff-label">ความยาก: ปานกลาง</span>
+      </div>
+    </div> -->
+
+    <!-- Real-time Dashboard -->
+    <div class="feature-card">
+      <div class="fc-header">
+        <div class="fc-icon" style="background:rgba(249,115,22,.2)">📊</div>
+        <div>
+          <div class="fc-title">Real-time Dashboard</div>
+          <div class="fc-desc">Dashboard สำหรับผู้บริหาร</div>
+        </div>
+      </div>
+      <div class="fc-stack">
+        <div class="fc-stack-row"><span class="fc-layer-label">Protocol</span><span class="fc-tech"><strong>SignalR</strong> (WebSockets / SSE แบบ Native ของ .NET)</span></div>
+        <div class="fc-stack-row"><span class="fc-layer-label">Backend</span><span class="fc-tech">ASP.NET Core <strong>SignalR Hub</strong> → stream events แจ้งเตือนไปยัง Client</span></div>
+        <div class="fc-stack-row"><span class="fc-layer-label">Frontend</span><span class="fc-tech">Next.js <strong>SignalR Client</strong> → รับข้อมูล → re-render KPI cards + table</span></div>
+        <div class="fc-stack-row"><span class="fc-layer-label">Database</span><span class="fc-tech">Query สถานะล่าสุดอย่างรวดเร็วผ่าน <strong>SQL Server</strong></span></div>
+      </div>
+      <div class="difficulty-bar">
+        <div class="diff-dot diff-filled"></div><div class="diff-dot diff-filled"></div><div class="diff-dot diff-filled"></div><div class="diff-dot diff-empty"></div><div class="diff-dot diff-empty"></div>
+        <span class="diff-label">ความยาก: ปานกลาง</span>
+      </div>
+    </div>
+
+    <!-- Workflow State Machine -->
+    <!-- <div class="feature-card">
+      <div class="fc-header">
+        <div class="fc-icon" style="background:rgba(201,162,39,.15)">🔄</div>
+        <div>
+          <div class="fc-title">Workflow State Machine</div>
+          <div class="fc-desc">บันทึกและจัดการสถานะเคส — ทุก transition มี audit trail</div>
+        </div>
+      </div>
+      <div class="fc-stack">
+        <div class="fc-stack-row"><span class="fc-layer-label">Pattern</span><span class="fc-tech"><strong>State Machine</strong> — กำหนด valid transitions (ไม่ให้ข้ามขั้น / ย้อนได้บาง step)</span></div>
+        <div class="fc-stack-row"><span class="fc-layer-label">Library</span><span class="fc-tech">Python: <strong>transitions</strong> library หรือ implement เอง ไม่ซับซ้อน</span></div>
+        <div class="fc-stack-row"><span class="fc-layer-label">DB</span><span class="fc-tech">ทุก transition → <strong>INSERT</strong> ลง <strong>case_events</strong> table (immutable log) + UPDATE <strong>cases</strong> table</span></div>
+        <div class="fc-stack-row"><span class="fc-layer-label">History</span><span class="fc-tech">ดู timeline ย้อนหลังได้ทุก event — ใช้แสดง drawer รายละเอียดเคสใน Dashboard</span></div>
+      </div>
+      <div class="difficulty-bar">
+        <div class="diff-dot diff-filled"></div><div class="diff-dot diff-filled"></div><div class="diff-dot diff-empty"></div><div class="diff-dot diff-empty"></div><div class="diff-dot diff-empty"></div>
+        <span class="diff-label">ความยาก: ไม่สูง</span>
+      </div>
+    </div> -->
+
+    <!-- Notification Service -->
+    <div class="feature-card">
+      <div class="fc-header">
+        <div class="fc-icon" style="background:rgba(8,145,178,.15)">📱</div>
+        <div>
+          <div class="fc-title">Notification Service</div>
+          <div class="fc-desc">แจ้งเตือนลูกค้า เจ้าหน้าที่ และผู้บริหาร หลายช่องทาง</div>
+        </div>
+      </div>
+      <div class="fc-stack">
+        <div class="fc-stack-row"><span class="fc-layer-label">SMS</span><span class="fc-tech"><strong>DTAC/AIS SMS API</strong> หรือ <strong>Twilio</strong> → ส่งเมื่อขอเอกสาร / แจ้งผล / SLA breach</span></div>
+        <div class="fc-stack-row"><span class="fc-layer-label">Email</span><span class="fc-tech"><strong>SendGrid</strong> หรือ <strong>AWS SES</strong> → HTML template email</span></div>
+        <div class="fc-stack-row"><span class="fc-layer-label">Line</span><span class="fc-tech"><strong>Line Notify API</strong> → แจ้งเตือนเจ้าหน้าที่ผ่าน Line (ใช้งานได้จริงใน ธอส.)</span></div>
+        <div class="fc-stack-row"><span class="fc-layer-label">Queue</span><span class="fc-tech">Notification ทุกชนิดผ่าน <strong>Celery task</strong> — async ไม่บล็อก API response</span></div>
+      </div>
+      <div class="difficulty-bar">
+        <div class="diff-dot diff-filled"></div><div class="diff-dot diff-filled"></div><div class="diff-dot diff-empty"></div><div class="diff-dot diff-empty"></div><div class="diff-dot diff-empty"></div>
+        <span class="diff-label">ความยาก: ไม่สูง</span>
+      </div>
+    </div>
+
+    
+
+    <!-- AI Document Check -->
+    <div class="feature-card">
+      <div class="fc-header">
+        <div class="fc-icon" style="background:rgba(124,58,237,.2)">🔍</div>
+        <div>
+          <div class="fc-title">AI Document Completeness Check</div>
+          <div class="fc-desc">ตรวจสอบว่าเอกสารครบ และถูกต้องหรือไม่ อัตโนมัติ</div>
+        </div>
+      </div>
+      <div class="fc-stack">
+        <div class="fc-stack-row"><span class="fc-layer-label">Step 1</span><span class="fc-tech">รับ file → OCR อ่านข้อความ → ส่งไป <strong>LLM Typhoon OCR (On-Premise) หรือ Qwen (On-Premise)</strong></span></div>
+        <div class="fc-stack-row"><span class="fc-layer-label">Prompt</span><span class="fc-tech">Prompt: "นี่คือเอกสาร [ชื่อ] หรือไม่? ข้อมูลสำคัญคือ [X, Y, Z] — ตอบเป็น JSON"</span></div>
+        <div class="fc-stack-row"><span class="fc-layer-label">Output</span><span class="fc-tech">LLM ตอบ: <strong>{"is_valid": true, "doc_type": "สัญญาเงินกู้", "extracted": {...}}</strong></span></div>
+        <div class="fc-stack-row"><span class="fc-layer-label">Result</span><span class="fc-tech">อัปเดต <strong>document_completion_pct</strong> ของเคส → trigger next step ถ้าครบ</span></div>
+      </div>
+      <div class="difficulty-bar">
+        <div class="diff-dot diff-filled"></div><div class="diff-dot diff-filled"></div><div class="diff-dot diff-filled"></div><div class="diff-dot diff-filled"></div><div class="diff-dot diff-empty"></div>
+        <span class="diff-label">ความยาก: สูง </span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- TECH STACK TABLE -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-label">Full Tech Stack</div>
+    <h2 class="section-title">เลือก Tech อะไร — ทำไมถึงเลือก</h2>
+    <p class="section-desc">ทุก technology ที่เลือกมีเหตุผล — เหมาะสำหรับ Hackathon และ scale ไปถึง Production ได้</p>
+  </div>
+
+  <div style="overflow-x:auto;border-radius:14px;border:1px solid rgba(255,255,255,.08)">
+  <table class="tech-table">
+    <thead>
+      <tr>
+        <th>Technology</th>
+        <th>Layer</th>
+        <th>ใช้ทำอะไร</th>
+        <th>ทำไมถึงเลือก</th>
+        <th>ทางเลือกอื่น</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><div class="tech-name">Next.js 14</div><div class="tech-version">App Router + React 18</div></td>
+        <td><span class="tag-layer tl-fe">Frontend</span></td>
+        <td class="use-case">Customer journey + Staff dashboard + Manager dashboard</td>
+        <td class="why-text">SSR/SSG built-in, จัดการ Routing ง่าย, รองรับ TypeScript เต็มรูปแบบ</td>
+        <td class="alt-text">Vite + React, Nuxt.js</td>
+      </tr>
+      <tr>
+        <td><div class="tech-name">ASP.NET Core</div><div class="tech-version">.NET 8/9 (C#)</div></td>
+        <td><span class="tag-layer tl-be">Backend</span></td>
+        <td class="use-case">REST API, Webhook, Business Logic ทั้งหมด</td>
+        <td class="why-text">ประสิทธิภาพสูงมาก, Strongly-typed ปลอดภัย, เหมาะกับระบบ Enterprise และงานธนาคาร</td>
+        <td class="alt-text">Spring Boot (Java), Node.js, FastAPI</td>
+      </tr>
+      <tr>
+        <td><div class="tech-name">SQL Server</div><div class="tech-version">Relational DB</div></td>
+        <td><span class="tag-layer tl-db">Database</span></td>
+        <td class="use-case">ข้อมูลคำขอ, เอกสาร, ประวัติสถานะ, Analytics</td>
+        <td class="why-text">เสถียรและปลอดภัยสูง รองรับ T-SQL ที่แข็งแกร่งสำหรับ Report และ Data Analytics</td>
+        <td class="alt-text">PostgreSQL, Oracle</td>
+      </tr>
+      <tr>
+        <td><div class="tech-name">Hangfire</div><div class="tech-version">/ Quartz.NET</div></td>
+        <td><span class="tag-layer tl-be">Task Queue</span></td>
+        <td class="use-case">จัดการ Background Jobs, SLA Checker, ส่ง SMS/Email</td>
+        <td class="why-text">ทำงานร่วมกับ ASP.NET Core ได้ไร้รอยต่อ มี Dashboard ตรวจสอบสถานะคิวงานได้ง่าย</td>
+        <td class="alt-text">RabbitMQ, Azure Service Bus</td>
+      </tr>
+      <tr>
+        <td><div class="tech-name">SignalR</div><div class="tech-version">Real-time Web</div></td>
+        <td><span class="tag-layer tl-fe">Real-time</span></td>
+        <td class="use-case">อัปเดต Dashboard ผู้บริหารและแจ้งเตือนเจ้าหน้าที่แบบ Real-time</td>
+        <td class="why-text">มาตรฐานของ .NET สำหรับ WebSockets จัดการ Connection สลับไปใช้ SSE หรือ Long Polling อัตโนมัติ</td>
+        <td class="alt-text">Socket.io, Server-Sent Events (Native)</td>
+      </tr>
+      <tr>
+        <td><div class="tech-name">Typhoon OCR</div><div class="tech-version">On-Premise Model</div></td>
+        <td><span class="tag-layer tl-ai">AI/OCR</span></td>
+        <td class="use-case">อ่านข้อความและจำแนกประเภทเอกสาร Statement/บัตรประชาชน ภาษาไทย</td>
+        <td class="why-text">ความแม่นยำภาษาไทยสูง สามารถ Deploy ภายในเครือข่ายธนาคารเพื่อรักษาความลับข้อมูลได้</td>
+        <td class="alt-text">
+            <!-- Google Document AI, AWS Textract -->
+        </td>
+      </tr>
+      <tr>
+        <td><div class="tech-name">Qwen</div><div class="tech-version">+ vLLM / Ollama</div></td>
+        <td><span class="tag-layer tl-ai">AI/LLM</span></td>
+        <td class="use-case">ตรวจสอบความครบถ้วนเอกสาร, Extract ข้อความเป็น JSON รูปแบบโครงสร้าง</td>
+        <td class="why-text">ทำงานเร็ว รองรับการทำ Local Deployment ไม่ต้องส่งข้อมูลลูกค้าออกนอกธนาคาร</td>
+        <td class="alt-text">
+            <!-- Llama 3, GPT-4o (Cloud) -->
+        </td>
+      </tr>
+      <tr>
+        <td><div class="tech-name">MinIO</div><div class="tech-version">Object Storage</div></td>
+        <td><span class="tag-layer tl-infra">Storage</span></td>
+        <td class="use-case">เก็บไฟล์เอกสารที่ลูกค้าอัปโหลด</td>
+        <td class="why-text">รองรับ S3 API ทำ Self-host ภายในเครือข่ายองค์กรได้</td>
+        <td class="alt-text">File System ของ Server, AWS S3</td>
+      </tr>
+      <tr>
+        <td><div class="tech-name">Entity Framework Core</div><div class="tech-version">EF Core</div></td>
+        <td><span class="tag-layer tl-be">ORM</span></td>
+        <td class="use-case">ติดต่อฐานข้อมูล SQL Server, จัดการ Schema Migrations</td>
+        <td class="why-text">ทำงานร่วมกับ C# และ SQL Server ได้ดีที่สุด, Type-safe ป้องกัน SQL Injection</td>
+        <td class="alt-text">Dapper (Micro ORM)</td>
+      </tr>
+      <tr>
+        <td><div class="tech-name">Docker Compose</div><div class="tech-version">→ Kubernetes (prod)</div></td>
+        <td><span class="tag-layer tl-infra">Infra</span></td>
+        <td class="use-case">รัน services ทั้งหมดด้วยคำสั่งเดียว สำหรับ demo และ deploy</td>
+        <td class="why-text">docker-compose up ขึ้น demo ทันที, migrate ไป K8s ได้โดยไม่ต้องเขียนใหม่</td>
+        <td class="alt-text">Podman, Azure Container Apps</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<div class="footer">
+  GHB Smart Fast Track — System Architecture Document 
+</div>
+
+</div>
+</body>
+</html>
