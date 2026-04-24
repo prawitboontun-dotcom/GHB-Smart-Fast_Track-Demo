@@ -43,6 +43,8 @@ body{font-family:'Sarabun',sans-serif;background:var(--gray-50);color:var(--gray
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.2)}
 .btn-outline-white{background:transparent;color:var(--white);border:1.5px solid rgba(255,255,255,.5);padding:14px 24px;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;font-family:'Sarabun',sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .2s}
 .btn-outline-white:hover{background:rgba(255,255,255,.1);border-color:white}
+.btn-outline-white a{color:var(--white);}
+.btn-outline-white a:hover{background:rgba(255,255,255,.1);border-color:white}
 .landing-badges{display:flex;gap:12px;margin-top:40px;flex-wrap:wrap}
 .landing-badge{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:8px 14px;border-radius:10px;font-size:13px}
 .landing-right{background:var(--gray-50);padding:60px 40px;display:flex;flex-direction:column;justify-content:center;align-items:center}
@@ -319,6 +321,7 @@ body{font-family:'Sarabun',sans-serif;background:var(--gray-50);color:var(--gray
       <div class="landing-ctas">
         <button class="btn-primary" onclick="showPage('thaid')"><span>🪪</span> เริ่มสมัครผ่าน ThaID</button>
         <button class="btn-outline-white" onclick="showPage('track')"><span>📋</span> ติดตามสถานะคำขอ</button>
+        <button class="btn-outline-white"> <a href="https://prawitboontun-dotcom.github.io/GHB-Smart-Fast_Track-Demo/launcher.html"><span>🏦</span> Back To Launcher</a></button>
       </div>
       <div class="landing-badges">
         <div class="landing-badge">🔒 ระบบปลอดภัย SSL</div>

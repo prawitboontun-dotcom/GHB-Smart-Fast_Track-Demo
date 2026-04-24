@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GHB Smart Fast Track Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&family=Prompt:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --o700: #c24b00;
+            --o600: #e05c00;
+            --o500: #f97316;
+            --gray-900: #1a2e35;
+        }
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background: #f8fafb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            color: var(--gray-900);
+        }
+        .container {
+            text-align: center;
+            max-width: 900px;
+            padding: 20px;
+        }
+        .logo-area {
+            margin-bottom: 40px;
+        }
+        .logo-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--o700), var(--o500));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 24px;
+            margin: 0 auto 15px;
+            font-family: 'Prompt';
+        }
+        h1 {
+            font-family: 'Prompt';
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: var(--o700);
+        }
+        p { color: #64748b; margin-bottom: 40px; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .card {
+            background: white;
+            border: 1px solid #e4eaec;
+            border-radius: 20px;
+            padding: 30px;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 15px rgba(194, 75, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(194, 75, 0, 0.12);
+            border-color: var(--o300);
+        }
+        .icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+        .card h2 {
+            font-family: 'Prompt';
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+        .card span {
+            font-size: 13px;
+            color: #7a9099;
+            line-height: 1.5;
+            text-align: center;
+        }
+        .btn {
+            margin-top: 20px;
+            background: var(--o600);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="logo-area">
+        <div class="logo-icon">ธอส</div>
+        <h1>GHB Smart Fast Track</h1>
+        <p>ศูนย์กลางจัดการระบบรีไฟแนนซ์อัจฉริยะ (Project Prototype 2026)</p>
+    </div>
+
+    <div class="grid">
+        <a href="https://prawitboontun-dotcom.github.io/GHB-Smart-Fast_Track-Demo" class="card">
+            <div class="icon">🏠</div>
+            <h2>Customer Portal</h2>
+            <span>หน้าสำหรับลูกค้า: สมัครสินเชื่อ, ยืนยันตัวตนผ่าน ThaID และติดตามสถานะคำขอ</span>
+            <div class="btn">เข้าดูหน้าเว็บ</div>
+        </a>
+
+        <a href="https://prawitboontun-dotcom.github.io/GHB-Smart-Fast_Track-Demo/dashboard.html" class="card">
+            <div class="icon">📊</div>
+            <h2>Admin Backoffice</h2>
+            <span>หน้าสำหรับพนักงานและผู้บริหาร: จัดการงาน, KPI, ติดตาม SLA Breach และบริหารจัดการเคสค้างนาน</span>
+            <div class="btn">เข้าดูระบบหลังบ้าน</div>
+        </a>
+
+        <a href="https://prawitboontun-dotcom.github.io/GHB-Smart-Fast_Track-Demo/TechStack.html" class="card">
+            <div class="icon">🏗️</div>
+            <h2>System Architecture</h2>
+            <span>ข้อมูลทางเทคนิค: สถาปัตยกรรมระบบ, Tech Stack และ Workflow การทำงานของ AI</span>
+            <div class="btn">ดูข้อมูลเทคนิค</div>
+        </a>
+    </div>
+</div>
+
+</body>
+</html>
